@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1,
+    "name": "Grand Hotel",
+    "location": "New York",
+    "priceRange": "High",
+    "rating": 4.5,
+    "amenities": ["WiFi", "Pool", "Spa"],
+    "description": "Luxury stay in NY.",
+    "imageUrl": "assets/images/hotel1.jpg"
+  },
+  {
+    "id": 2,
+    "name": "Seaside Resort",
+    "location": "Miami",
+    "priceRange": "Medium",
+    "rating": 4.2,
+    "amenities": ["WiFi", "Beach Access", "Bar"],
+    "description": "Relax by the ocean.",
+    "imageUrl": "assets/images/hotel2.jpg"
+  },
+  {
+    "id": 3,
+    "name": "Mountain Lodge",
+    "location": "Denver",
+    "priceRange": "Low",
+    "rating": 3.8,
+    "amenities": ["WiFi", "Hiking Trails"],
+    "description": "Cozy cabin vibes.",
+    "imageUrl": "assets/images/hotel3.jpg"
+  }
+]
