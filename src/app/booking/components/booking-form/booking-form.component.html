@@ -1,0 +1,47 @@
+<mat-card class="booking-card">
+  <mat-card-header>
+    <mat-card-title>Book Your Stay</mat-card-title>
+  </mat-card-header>
+  <mat-card-content>
+    <form [formGroup]="bookingForm" (ngSubmit)="onSubmit()">
+      <mat-form-field appearance="fill" class="full-width">
+        <mat-label>Full Name</mat-label>
+        <input matInput formControlName="name">
+        <mat-error *ngIf="bookingForm.get('name')?.hasError('required')">Name is required</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="fill" class="full-width">
+        <mat-label>Email</mat-label>
+        <input matInput formControlName="email" type="email">
+        <mat-error *ngIf="bookingForm.get('email')?.hasError('email')">Invalid email</mat-error>
+      </mat-form-field>
+
+      <div class="dates">
+        <mat-form-field appearance="fill">
+          <mat-label>Check-in Date</mat-label>
+          <input matInput [matDatepicker]="checkInPicker" formControlName="checkIn">
+          <mat-datepicker-toggle matSuffix [for]="checkInPicker"></mat-datepicker-toggle>
+          <mat-datepicker #checkInPicker></mat-datepicker>
+        </mat-form-field>
+
+        <mat-form-field appearance="fill">
+          <mat-label>Check-out Date</mat-label>
+          <input matInput [matDatepicker]="checkOutPicker" formControlName="checkOut">
+          <mat-datepicker-toggle matSuffix [for]="checkOutPicker"></mat-datepicker-toggle>
+          <mat-datepicker #checkOutPicker></mat-datepicker>
+        </mat-form-field>
+      </div>
+      
+      <div *ngIf="bookingForm.hasError('dateRangeInvalid') && bookingForm.touched" class="error">
+        Check-out date must be after Check-in date.
+      </div>
+
+      <mat-form-field appearance="fill" class="full-width">
+        <mat-label>Guests</mat-label>
+        <input matInput type="number" formControlName="guests" min="1">
+      </mat-form-field>
+
+      <button mat-raised-button color="primary" type="submit" [disabled]="bookingForm.invalid">Confirm Booking</button>
+    </form>
+  </mat-card-content>
+</mat-card>
