@@ -11,6 +11,9 @@ import { HotelService } from '../../core/services/hotel.service';
 })
 export class HotelListContainerComponent implements OnInit {
   hotels$!: Observable<Hotel[]>;
+  searchTerm: string = '';
+  selectedPrice: string = '';
+  minRating: number = 0;
 
   constructor(private hotelService: HotelService) {}
 
