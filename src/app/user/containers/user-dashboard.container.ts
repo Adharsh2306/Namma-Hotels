@@ -16,29 +16,44 @@ import { HotelService } from '../../core/services/hotel.service';
 export class UserDashboardContainerComponent implements OnInit {
   bookings$!: Observable<Booking[]>;
   favorites$!: Observable<Hotel[]>;
+  currentUser$!: Observable<any>;
 
   constructor(
     private bookingService: BookingService,
+    private hotelService: HotelService,
     private authService: AuthService,
     private wishlistService: WishlistService,
-    private hotelService: HotelService
+    private snackBar: MatSnackBar
   ) {}
 
   ngOnInit() {
+    this.currentUser$ = this.authService.currentUser$;
+    
     this.bookings$ = this.authService.currentUser$.pipe(
-      switchMap(user => {
-        if (user) {
-          return this.bookingService.getBookingsByUserId(user.id);
-        }
-        return of([]);
-      })
+      switchMap(user => user ? this.bookingService.getBookingsByUserId(user.id) : of([]))
     );
 
     this.favorites$ = combineLatest([
-      this.wishlistService.favorites$,
-      this.hotelService.getHotels()
+      this.hotelService.getHotels(),
+      this.wishlistService.favorites$
     ]).pipe(
-      map(([ids, hotels]) => hotels.filter(h => ids.includes(h.id)))
+      map(([hotels, favIds]) => hotels.filter(h => favIds.includes(h.id)))
     );
+  }
+
+  cancelBooking(bookingId: number) {
+    if (confirm('Are you sure you want to cancel this booking?')) {
+      this.bookingService.updateBookingStatus(bookingId, 'cancelled').subscribe(() => {
+        this.snackBar.open('Booking Cancelled', 'Close', { duration: 3000 });
+        // Refresh bookings
+        this.bookings$ = this.authService.currentUser$.pipe(
+          switchMap(user => user ? this.bookingService.getBookingsByUserId(user.id) : of([]))
+        );
+      });
+    }
+  }
+
+  removeFromWishlist(hotelId: number) {
+    this.wishlistService.toggleFavorite(hotelId);
   }
 }

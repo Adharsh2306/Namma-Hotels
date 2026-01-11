@@ -1,34 +1,151 @@
 .dashboard-container {
-  max-width: 1000px;
+  padding: 40px 20px;
+  max-width: 1200px;
   margin: 0 auto;
-  padding: 20px;
 }
 
-.tab-content {
-  padding: 20px 0;
+.dashboard-header {
+  margin-bottom: 40px;
+
+  h1 {
+    font-size: 2.5rem;
+    color: #333;
+    margin-bottom: 8px;
+  }
+
+  p {
+    color: #666;
+    font-size: 1.1rem;
+  }
 }
 
-.favorites-grid {
+.dashboard-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 20px;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+
+.bookings-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.booking-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px;
+  border-radius: 8px;
+  background: #f8f9fa;
+  border: 1px solid #eee;
+
+  &.cancelled {
+    opacity: 0.6;
+    background: #fff5f5;
+  }
+
+  .hotel-info {
+    h4 {
+      margin: 0 0 8px 0;
+      color: #333;
+    }
+  }
+
+  .status-badge {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    background: #e3f2fd;
+    color: #1976d2;
+
+    &[data-status="cancelled"] {
+      background: #ffebee;
+      color: #d32f2f;
+    }
+  }
+
+  .booking-details {
+    display: flex;
+    gap: 16px;
+    margin-top: 8px;
+    color: #666;
+    font-size: 0.9rem;
+
+    span {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+
+      mat-icon {
+        font-size: 16px;
+        width: 16px;
+        height: 16px;
+      }
+    }
+  }
+}
+
+.wishlist-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.wishlist-item {
+  display: flex;
+  gap: 16px;
+  padding: 12px;
+  border-radius: 8px;
+  background: white;
+  border: 1px solid #eee;
+
+  img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 4px;
+  }
+
+  .item-info {
+    flex: 1;
+
+    h4 {
+      margin: 0 0 4px 0;
+    }
+
+    p {
+      margin: 0;
+      color: #666;
+      font-size: 0.85rem;
+    }
+  }
+
+  .item-actions {
+    margin-top: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
 }
 
 .empty-state {
   text-align: center;
-  padding: 40px;
-  color: #666;
-  
+  padding: 32px;
+  color: #999;
+
   mat-icon {
     font-size: 48px;
     width: 48px;
     height: 48px;
-    margin-bottom: 10px;
-    color: #ccc;
+    margin-bottom: 12px;
   }
-  
-  p {
-    margin-bottom: 20px;
-    font-size: 1.1rem;
+}
+
+@media (max-width: 960px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
   }
 }

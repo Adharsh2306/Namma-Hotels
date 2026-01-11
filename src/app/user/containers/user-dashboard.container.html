@@ -1,44 +1,68 @@
 <div class="dashboard-container">
   <h2>My Dashboard</h2>
   
-  <mat-tab-group>
-    <mat-tab label="My Bookings">
-      <div class="tab-content">
-        <div *ngIf="bookings$ | async as bookings; else loading">
-          <mat-list *ngIf="bookings.length > 0; else noBookings">
-            <mat-list-item *ngFor="let booking of bookings">
-              <span matListItemTitle>Booking #{{ booking.id }}</span>
-              <span matListItemLine>Hotel ID: {{ booking.hotelId }} - Room ID: {{ booking.roomId }}</span>
-              <span matListItemLine>Check-in: {{ booking.checkIn | date }} - Check-out: {{ booking.checkOut | date }}</span>
-              <span matListItemMeta>{{ booking.status | titlecase }}</span>
-            </mat-list-item>
-          </mat-list>
-          
-          <ng-template #noBookings>
-            <div class="empty-state">
+      <mat-card class="bookings-card">
+        <mat-card-header>
+          <mat-card-title>Your Bookings</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="bookings-list">
+            <div *ngFor="let booking of bookings$ | async" class="booking-item" [class.cancelled]="booking.status === 'cancelled'">
+              <div class="booking-main">
+                <div class="hotel-info">
+                  <h4>Booking #{{ booking.id }}</h4>
+                  <p class="status-badge" [attr.data-status]="booking.status">{{ booking.status | uppercase }}</p>
+                </div>
+                <div class="booking-details">
+                  <span><mat-icon>calendar_today</mat-icon> {{ booking.checkIn | date }} - {{ booking.checkOut | date }}</span>
+                  <span><mat-icon>payments</mat-icon> {{ booking.totalPrice | currency:'INR' }}</span>
+                </div>
+              </div>
+              <div class="booking-actions">
+                <button mat-stroked-button color="warn" 
+                        *ngIf="booking.status !== 'cancelled'"
+                        (click)="cancelBooking(booking.id)">
+                  CANCEL
+                </button>
+              </div>
+            </div>
+            <div *ngIf="!(bookings$ | async)?.length" class="empty-state">
               <mat-icon>event_busy</mat-icon>
               <p>No bookings found.</p>
-              <button mat-raised-button color="primary" routerLink="/hotels">Browse Hotels</button>
+              <button mat-button color="primary" routerLink="/hotels">Browse Hotels</button>
             </div>
-          </ng-template>
-        </div>
-      </div>
-    </mat-tab>
-
-    <mat-tab label="My Favorites">
-      <div class="tab-content">
-        <div *ngIf="favorites$ | async as favorites" class="favorites-grid">
-          <app-hotel-card *ngFor="let hotel of favorites" [hotel]="hotel"></app-hotel-card>
-          
-          <div *ngIf="favorites.length === 0" class="empty-state">
-            <mat-icon>favorite_border</mat-icon>
-            <p>No favorites yet.</p>
-            <button mat-raised-button color="primary" routerLink="/hotels">Explore Hotels</button>
           </div>
-        </div>
-      </div>
-    </mat-tab>
-  </mat-tab-group>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="wishlist-card">
+        <mat-card-header>
+          <mat-card-title>My Wishlist</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="wishlist-grid">
+            <div *ngFor="let hotel of favorites$ | async" class="wishlist-item">
+              <img [src]="hotel.imageUrl" [alt]="hotel.name">
+              <div class="item-info">
+                <h4>{{ hotel.name }}</h4>
+                <p>{{ hotel.location }}</p>
+                <div class="item-actions">
+                  <button mat-button color="primary" [routerLink]="['/hotel', hotel.id]">VIEW</button>
+                  <button mat-icon-button color="warn" (click)="removeFromWishlist(hotel.id)">
+                    <mat-icon>delete</mat-icon>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div *ngIf="!(favorites$ | async)?.length" class="empty-state">
+              <mat-icon>favorite_border</mat-icon>
+              <p>Your wishlist is empty.</p>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+
   
   <ng-template #loading>
     <p>Loading...</p>
