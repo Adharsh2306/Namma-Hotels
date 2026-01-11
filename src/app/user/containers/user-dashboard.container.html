@@ -9,20 +9,20 @@
       New Booking
     </button>
   </div>
-  
+
   <div *ngIf="bookings$ | async as bookings; else loading">
     <div *ngIf="bookings.length > 0; else noBookings" class="bookings-grid">
       <mat-card *ngFor="let booking of bookings" class="booking-card card-hover">
         <div class="booking-status" [ngClass]="booking.status">
           {{ booking.status | titlecase }}
         </div>
-        
+
         <mat-card-content>
           <div class="booking-id">
             <span class="label">Booking Reference</span>
             <span class="value">#{{ booking.id }}</span>
           </div>
-          
+
           <div class="booking-details">
             <div class="detail-item">
               <mat-icon>hotel</mat-icon>
@@ -31,7 +31,7 @@
                 <span class="value">Hotel #{{ booking.hotelId }}</span>
               </div>
             </div>
-            
+
             <div class="detail-item">
               <mat-icon>meeting_room</mat-icon>
               <div>
@@ -39,25 +39,25 @@
                 <span class="value">Room #{{ booking.roomId }}</span>
               </div>
             </div>
-            
+
             <div class="detail-item">
               <mat-icon>calendar_today</mat-icon>
               <div>
                 <span class="label">Check-in</span>
-                <span class="value">{{ booking.checkIn | date:'mediumDate' }}</span>
+                <span class="value">{{ booking.checkIn | date : 'mediumDate' }}</span>
               </div>
             </div>
-            
+
             <div class="detail-item">
               <mat-icon>event_available</mat-icon>
               <div>
                 <span class="label">Check-out</span>
-                <span class="value">{{ booking.checkOut | date:'mediumDate' }}</span>
+                <span class="value">{{ booking.checkOut | date : 'mediumDate' }}</span>
               </div>
             </div>
           </div>
         </mat-card-content>
-        
+
         <mat-card-actions>
           <button mat-button color="primary">
             <mat-icon>visibility</mat-icon>
@@ -66,7 +66,7 @@
         </mat-card-actions>
       </mat-card>
     </div>
-    
+
     <ng-template #noBookings>
       <div class="empty-state">
         <mat-icon>luggage</mat-icon>
@@ -79,7 +79,7 @@
       </div>
     </ng-template>
   </div>
-  
+
   <ng-template #loading>
     <div class="loading-container">
       <mat-spinner diameter="48"></mat-spinner>

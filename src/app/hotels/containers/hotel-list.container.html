@@ -14,7 +14,11 @@
     </div>
 
     <div class="grid" *ngIf="hotels$ | async as hotels; else loading">
-      <app-hotel-card *ngFor="let hotel of hotels" [hotel]="hotel" class="hotel-item"></app-hotel-card>
+      <app-hotel-card
+        *ngFor="let hotel of hotels"
+        [hotel]="hotel"
+        class="hotel-item"
+      ></app-hotel-card>
     </div>
 
     <ng-template #loading>

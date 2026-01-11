@@ -1,10 +1,17 @@
 <div *ngIf="hotel$ | async as hotel; else loading" class="hotel-detail-container">
-  <div class="hero-header" [style.background-image]="'linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url(' + hotel.imageUrl + ')'">
+  <div
+    class="hero-header"
+    [style.background-image]="
+      'linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url(' + hotel.imageUrl + ')'
+    "
+  >
     <div class="hero-content">
       <h1>{{ hotel.name }}</h1>
       <div class="badges">
         <span class="location-badge"><mat-icon>location_on</mat-icon> {{ hotel.location }}</span>
-        <span class="rating-badge"><mat-icon>star</mat-icon> {{ hotel.rating }} / 5 ({{ hotel.reviews }} reviews)</span>
+        <span class="rating-badge"
+          ><mat-icon>star</mat-icon> {{ hotel.rating }} / 5 ({{ hotel.reviews }} reviews)</span
+        >
       </div>
     </div>
   </div>
@@ -17,7 +24,7 @@
         </mat-card-header>
         <mat-card-content>
           <p>{{ hotel.description }}</p>
-          
+
           <h3>Amenities</h3>
           <div class="amenities-grid">
             <div *ngFor="let amenity of hotel.amenities" class="amenity-item">
@@ -31,9 +38,30 @@
       <div class="rooms-section">
         <h3>Choose Your Room</h3>
         <nav mat-tab-nav-bar [tabPanel]="tabPanel" class="room-tabs">
-          <a mat-tab-link routerLink="rooms/standard" routerLinkActive #rla1="routerLinkActive" [active]="rla1.isActive">Standard</a>
-          <a mat-tab-link routerLink="rooms/deluxe" routerLinkActive #rla2="routerLinkActive" [active]="rla2.isActive">Deluxe</a>
-          <a mat-tab-link routerLink="rooms/suite" routerLinkActive #rla3="routerLinkActive" [active]="rla3.isActive">Suite</a>
+          <a
+            mat-tab-link
+            routerLink="rooms/standard"
+            routerLinkActive
+            #rla1="routerLinkActive"
+            [active]="rla1.isActive"
+            >Standard</a
+          >
+          <a
+            mat-tab-link
+            routerLink="rooms/deluxe"
+            routerLinkActive
+            #rla2="routerLinkActive"
+            [active]="rla2.isActive"
+            >Deluxe</a
+          >
+          <a
+            mat-tab-link
+            routerLink="rooms/suite"
+            routerLinkActive
+            #rla3="routerLinkActive"
+            [active]="rla3.isActive"
+            >Suite</a
+          >
         </nav>
         <mat-tab-nav-panel #tabPanel class="room-panel">
           <router-outlet></router-outlet>
@@ -55,18 +83,20 @@
           </mat-list>
         </mat-card-content>
       </mat-card>
-      
+
       <mat-card class="price-card">
-         <mat-card-header>
-           <mat-card-title>Price Range</mat-card-title>
-         </mat-card-header>
-         <mat-card-content>
-           <div class="price-display">
-             <span class="currency">$</span>
-             <span class="amount">{{ hotel.priceRange === 'High' ? '$$$' : (hotel.priceRange === 'Medium' ? '$$' : '$') }}</span>
-           </div>
-           <p class="price-label">{{ hotel.priceRange }} Budget</p>
-         </mat-card-content>
+        <mat-card-header>
+          <mat-card-title>Price Range</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="price-display">
+            <span class="currency">$</span>
+            <span class="amount">{{
+              hotel.priceRange === 'High' ? '$$$' : hotel.priceRange === 'Medium' ? '$$' : '$'
+            }}</span>
+          </div>
+          <p class="price-label">{{ hotel.priceRange }} Budget</p>
+        </mat-card-content>
       </mat-card>
     </div>
   </div>

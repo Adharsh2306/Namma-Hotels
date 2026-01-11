@@ -8,7 +8,7 @@
   margin: -24px -24px 32px -24px;
   padding: 40px 24px;
   color: white;
-  
+
   .header-content {
     display: flex;
     align-items: center;
@@ -16,7 +16,7 @@
     max-width: 1200px;
     margin: 0 auto;
   }
-  
+
   .admin-icon {
     font-size: 48px;
     width: 48px;
@@ -26,14 +26,14 @@
     padding: 12px;
     box-sizing: content-box;
   }
-  
+
   h1 {
     font-size: 2rem;
     font-weight: 600;
     margin-bottom: 4px;
     color: white;
   }
-  
+
   p {
     margin: 0;
     opacity: 0.9;
@@ -49,10 +49,10 @@
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
     margin-bottom: 24px;
   }
-  
+
   ::ng-deep .mat-mdc-tab {
     border-radius: 8px;
-    
+
     mat-icon {
       margin-right: 8px;
     }
@@ -63,13 +63,14 @@
   padding: 8px 0;
 }
 
-.form-card, .table-card {
+.form-card,
+.table-card {
   border-radius: 16px !important;
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06) !important;
-  
+
   mat-card-header {
     padding: 24px 24px 0 !important;
-    
+
     [mat-card-avatar] {
       background: #e3f2fd;
       color: #1976d2;
@@ -81,17 +82,17 @@
       justify-content: center;
       font-size: 24px;
     }
-    
+
     mat-card-title {
       font-size: 1.25rem;
       font-weight: 600;
     }
-    
+
     mat-card-subtitle {
       margin-top: 4px;
     }
   }
-  
+
   mat-card-content {
     padding: 24px !important;
   }
@@ -104,7 +105,7 @@
     gap: 16px;
     margin-bottom: 24px;
   }
-  
+
   mat-form-field {
     width: 100%;
   }
@@ -118,11 +119,11 @@
   padding: 20px;
   background: #f5f7fa;
   border-radius: 12px;
-  
+
   mat-checkbox {
     display: flex;
     align-items: center;
-    
+
     mat-icon {
       margin-right: 8px;
       font-size: 20px;
@@ -135,12 +136,12 @@
 .form-actions {
   display: flex;
   justify-content: flex-end;
-  
+
   button {
     height: 44px !important;
     padding: 0 24px !important;
     border-radius: 10px !important;
-    
+
     mat-icon {
       margin-right: 8px;
     }
@@ -155,7 +156,7 @@
   width: 100%;
   border-radius: 12px;
   overflow: hidden;
-  
+
   th {
     background: #f5f7fa;
     color: #424242;
@@ -164,11 +165,11 @@
     text-transform: uppercase;
     letter-spacing: 0.5px;
   }
-  
+
   td {
     padding: 16px;
   }
-  
+
   tr:hover {
     background: #fafafa;
   }
@@ -183,7 +184,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  
+
   mat-icon {
     font-size: 18px;
     width: 18px;
@@ -200,17 +201,17 @@
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  
+
   &.confirmed {
     background: #e8f5e9;
     color: #2e7d32;
   }
-  
+
   &.pending {
     background: #fff3e0;
     color: #ef6c00;
   }
-  
+
   &.cancelled {
     background: #ffebee;
     color: #c62828;
@@ -221,7 +222,7 @@
   text-align: center;
   padding: 60px;
   color: #757575;
-  
+
   mat-icon {
     font-size: 48px;
     width: 48px;
@@ -236,7 +237,7 @@
   flex-direction: column;
   align-items: center;
   padding: 60px;
-  
+
   p {
     margin-top: 16px;
     color: #757575;
@@ -247,21 +248,21 @@
   .admin-header {
     margin: -16px -16px 24px -16px;
     padding: 32px 16px;
-    
+
     .header-content {
       flex-direction: column;
       text-align: center;
     }
-    
+
     h1 {
       font-size: 1.5rem;
     }
   }
-  
+
   .room-form .form-grid {
     grid-template-columns: 1fr;
   }
-  
+
   .checkboxes {
     flex-direction: column;
     gap: 16px;

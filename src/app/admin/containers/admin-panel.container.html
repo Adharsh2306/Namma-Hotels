@@ -8,14 +8,14 @@
       </div>
     </div>
   </div>
-  
+
   <mat-tab-group class="admin-tabs" animationDuration="300ms">
     <mat-tab>
       <ng-template mat-tab-label>
         <mat-icon>meeting_room</mat-icon>
         <span>Manage Rooms</span>
       </ng-template>
-      
+
       <div class="tab-content">
         <mat-card class="form-card">
           <mat-card-header>
@@ -23,16 +23,21 @@
             <mat-card-title>Add New Room</mat-card-title>
             <mat-card-subtitle>Create a new room for a hotel</mat-card-subtitle>
           </mat-card-header>
-          
+
           <mat-card-content>
             <form [formGroup]="roomForm" (ngSubmit)="addRoom()" class="room-form">
               <div class="form-grid">
                 <mat-form-field appearance="outline">
                   <mat-label>Hotel ID</mat-label>
-                  <input matInput type="number" formControlName="hotelId" placeholder="Enter hotel ID">
+                  <input
+                    matInput
+                    type="number"
+                    formControlName="hotelId"
+                    placeholder="Enter hotel ID"
+                  />
                   <mat-icon matPrefix>hotel</mat-icon>
                 </mat-form-field>
-                
+
                 <mat-form-field appearance="outline">
                   <mat-label>Room Type</mat-label>
                   <mat-select formControlName="type">
@@ -54,7 +59,7 @@
 
                 <mat-form-field appearance="outline">
                   <mat-label>Price per Night</mat-label>
-                  <input matInput type="number" formControlName="price" placeholder="0.00">
+                  <input matInput type="number" formControlName="price" placeholder="0.00" />
                   <mat-icon matPrefix>attach_money</mat-icon>
                 </mat-form-field>
               </div>
@@ -71,7 +76,12 @@
               </div>
 
               <div class="form-actions">
-                <button mat-raised-button color="primary" type="submit" [disabled]="roomForm.invalid">
+                <button
+                  mat-raised-button
+                  color="primary"
+                  type="submit"
+                  [disabled]="roomForm.invalid"
+                >
                   <mat-icon>add</mat-icon>
                   Add Room
                 </button>
@@ -81,13 +91,13 @@
         </mat-card>
       </div>
     </mat-tab>
-    
+
     <mat-tab>
       <ng-template mat-tab-label>
         <mat-icon>book_online</mat-icon>
         <span>Reservations</span>
       </ng-template>
-      
+
       <div class="tab-content">
         <mat-card class="table-card">
           <mat-card-header>
@@ -95,7 +105,7 @@
             <mat-card-title>All Bookings</mat-card-title>
             <mat-card-subtitle>View and manage all reservations</mat-card-subtitle>
           </mat-card-header>
-          
+
           <mat-card-content>
             <div *ngIf="bookings$ | async as bookings; else loading" class="table-container">
               <table mat-table [dataSource]="bookings" class="bookings-table">
@@ -135,7 +145,7 @@
                     </div>
                   </td>
                 </ng-container>
-                
+
                 <ng-container matColumnDef="status">
                   <th mat-header-cell *matHeaderCellDef>Status</th>
                   <td mat-cell *matCellDef="let element">
@@ -145,16 +155,22 @@
                   </td>
                 </ng-container>
 
-                <tr mat-header-row *matHeaderRowDef="['id', 'hotelId', 'roomId', 'guests', 'status']"></tr>
-                <tr mat-row *matRowDef="let row; columns: ['id', 'hotelId', 'roomId', 'guests', 'status'];"></tr>
+                <tr
+                  mat-header-row
+                  *matHeaderRowDef="['id', 'hotelId', 'roomId', 'guests', 'status']"
+                ></tr>
+                <tr
+                  mat-row
+                  *matRowDef="let row; columns: ['id', 'hotelId', 'roomId', 'guests', 'status']"
+                ></tr>
               </table>
-              
+
               <div *ngIf="bookings.length === 0" class="empty-table">
                 <mat-icon>inbox</mat-icon>
                 <p>No bookings found</p>
               </div>
             </div>
-            
+
             <ng-template #loading>
               <div class="loading-container">
                 <mat-spinner diameter="40"></mat-spinner>

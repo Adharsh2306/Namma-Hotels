@@ -45,7 +45,7 @@ const MATERIAL_MODULES = [
   MatToolbarModule,
   MatDatepickerModule,
   MatNativeDateModule,
-  MatTabsModule
+  MatTabsModule,
 ];
 
 @NgModule({
@@ -55,15 +55,9 @@ const MATERIAL_MODULES = [
     RatingFilterPipe,
     LocationFilterPipe,
     FullyBookedDirective,
-    DiscountedRoomDirective
+    DiscountedRoomDirective,
   ],
-  imports: [
-    CommonModule,
-    RouterModule,
-    FormsModule,
-    ReactiveFormsModule,
-    ...MATERIAL_MODULES
-  ],
+  imports: [CommonModule, RouterModule, FormsModule, ReactiveFormsModule, ...MATERIAL_MODULES],
   exports: [
     CommonModule,
     FormsModule,
@@ -75,7 +69,7 @@ const MATERIAL_MODULES = [
     LocationFilterPipe,
     FullyBookedDirective,
     DiscountedRoomDirective,
-    ...MATERIAL_MODULES
-  ]
+    ...MATERIAL_MODULES,
+  ],
 })
-export class SharedModule { }
+export class SharedModule {}

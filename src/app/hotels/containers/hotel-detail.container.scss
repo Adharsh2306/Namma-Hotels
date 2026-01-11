@@ -17,7 +17,7 @@
 .hero-content h1 {
   font-size: 3rem;
   margin-bottom: 10px;
-  text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
 }
 
 .badges {
@@ -25,11 +25,12 @@
   gap: 15px;
 }
 
-.location-badge, .rating-badge {
+.location-badge,
+.rating-badge {
   display: flex;
   align-items: center;
   gap: 5px;
-  background: rgba(0,0,0,0.6);
+  background: rgba(0, 0, 0, 0.6);
   padding: 5px 12px;
   border-radius: 20px;
   backdrop-filter: blur(5px);
