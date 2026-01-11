@@ -19,7 +19,7 @@ export class UserDashboardContainerComponent implements OnInit {
   ) {}
 
   ngOnInit() {
-    this.bookings$ = this.authService.getCurrentUser().pipe(
+    this.bookings$ = this.authService.currentUser$.pipe(
       switchMap(user => {
         if (user) {
           return this.bookingService.getBookingsByUserId(user.id);

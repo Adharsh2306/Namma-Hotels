@@ -1,16 +1,4 @@
 [
-  {
-    "id": 1,
-    "username": "jdoe",
-    "password": "password",
-    "email": "jdoe@example.com",
-    "isAdmin": false
-  },
-  {
-    "id": 2,
-    "username": "admin",
-    "password": "password",
-    "email": "admin@example.com",
-    "isAdmin": true
-  }
+  { "id": 1, "username": "user", "password": "password", "email": "user@example.com", "isAdmin": false },
+  { "id": 2, "username": "admin", "password": "admin", "email": "admin@example.com", "isAdmin": true }
 ]

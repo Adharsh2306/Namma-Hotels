@@ -1,7 +1,9 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable, BehaviorSubject, map, tap } from 'rxjs';
+import { Observable, BehaviorSubject, map, of, catchError } from 'rxjs';
 import { User } from '../../models/user.model';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { Router } from '@angular/router';
 
 @Injectable({
   providedIn: 'root'
@@ -11,7 +13,17 @@ export class AuthService {
   private currentUserSubject = new BehaviorSubject<User | null>(null);
   currentUser$ = this.currentUserSubject.asObservable();
 
-  constructor(private http: HttpClient) {}
+  constructor(
+    private http: HttpClient,
+    private snackBar: MatSnackBar,
+    private router: Router
+  ) {
+    // Check localStorage for persisted session
+    const storedUser = localStorage.getItem('currentUser');
+    if (storedUser) {
+      this.currentUserSubject.next(JSON.parse(storedUser));
+    }
+  }
 
   login(username: string, password: string): Observable<boolean> {
     return this.http.get<any[]>(this.dataPath).pipe(
@@ -21,22 +33,30 @@ export class AuthService {
           // Remove password before setting state
           const { password, ...userWithoutPassword } = user;
           this.currentUserSubject.next(userWithoutPassword);
+          localStorage.setItem('currentUser', JSON.stringify(userWithoutPassword));
           return true;
         }
         return false;
+      }),
+      catchError(err => {
+        console.error('Login error', err);
+        return of(false);
       })
     );
   }
 
   logout(): void {
     this.currentUserSubject.next(null);
-  }
-
-  getCurrentUser(): Observable<User | null> {
-    return this.currentUser$;
+    localStorage.removeItem('currentUser');
+    this.router.navigate(['/login']);
+    this.snackBar.open('Logged out successfully', 'Close', { duration: 3000 });
   }
 
   isAdmin(): boolean {
     return this.currentUserSubject.value?.isAdmin ?? false;
+  }
+  
+  isLoggedIn(): boolean {
+    return !!this.currentUserSubject.value;
   }
 }

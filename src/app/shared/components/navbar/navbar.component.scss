@@ -1,38 +1,30 @@
 .navbar {
-  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
-  color: white;
-  padding: 0;
-  box-shadow: var(--shadow-md);
   position: sticky;
   top: 0;
   z-index: 1000;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  padding: 0;
+  background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 100%); /* Garden City Green theme */
 }
 
-.navbar-content {
+.navbar-container {
   display: flex;
   align-items: center;
-  max-width: var(--max-width);
-  margin: 0 auto;
   width: 100%;
-  padding: 0 24px;
-  height: 64px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 16px;
 }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 10px;
   color: white;
   text-decoration: none;
-  font-weight: var(--weight-bold);
-  font-size: var(--type-title-large);
-  transition: opacity var(--transition-fast);
-  letter-spacing: -0.01em;
-
-  &:hover {
-    opacity: 0.9;
-  }
-
+  font-size: 1.2rem;
+  font-weight: 500;
+  gap: 8px;
+  
   mat-icon {
     font-size: 28px;
     width: 28px;
@@ -46,67 +38,54 @@
 
 .nav-links {
   display: flex;
-  align-items: center;
-  gap: 8px;
-}
+  gap: 4px;
 
-.nav-link {
-  color: rgba(255, 255, 255, 0.9) !important;
-  border-radius: var(--border-radius-sm) !important;
-  padding: 8px 16px !important;
-  transition: all var(--transition-fast) !important;
-  font-family: var(--font-family) !important;
+  a[mat-button] {
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 400;
+    border-radius: 8px;
+    transition: background-color 0.2s, color 0.2s;
+    
+    mat-icon {
+      margin-right: 4px;
+    }
 
-  mat-icon {
-    margin-right: 6px;
-    font-size: 20px;
-    width: 20px;
-    height: 20px;
-  }
+    &:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+      color: white;
+    }
 
-  span {
-    font-weight: var(--weight-medium);
-    font-size: var(--type-body-medium);
-    letter-spacing: 0.01em;
-  }
-
-  &:hover {
-    background: rgba(255, 255, 255, 0.15) !important;
-    color: white !important;
-  }
-
-  &.active-link {
-    background: rgba(255, 255, 255, 0.2) !important;
-    color: white !important;
+    &.active-link {
+      background-color: rgba(255, 255, 255, 0.2);
+      color: white;
+      font-weight: 500;
+    }
   }
 }
 
 .admin-link {
   margin-left: 8px;
   border-left: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 0 8px 8px 0 !important; 
   padding-left: 16px !important;
 }
 
+/* Responsive adjustments */
 @media (max-width: 768px) {
-  .navbar-content {
-    padding: 0 16px;
-  }
-
   .brand-text {
-    display: none;
+    display: none; 
   }
-
-  .nav-link span {
-    display: none;
-  }
-
-  .nav-link mat-icon {
-    margin-right: 0;
-  }
-
-  .admin-link {
-    border-left: none;
-    margin-left: 0;
-    padding-left: 16px !important;
+  
+  .nav-links a[mat-button] {
+    min-width: 0;
+    padding: 0 12px;
+    
+    span {
+      display: none; 
+    }
+    
+    mat-icon {
+      margin: 0;
+    }
   }
 }

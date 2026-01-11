@@ -2,52 +2,182 @@
   <h2>Admin Panel</h2>
   
   <mat-tab-group>
-    <mat-tab label="Manage Rooms">
+    <!-- Manage Hotels Tab -->
+    <mat-tab label="Manage Hotels">
       <div class="tab-content">
-        <h3>Add New Room</h3>
-        <form [formGroup]="roomForm" (ngSubmit)="addRoom()">
-          <mat-form-field appearance="fill">
-            <mat-label>Hotel ID</mat-label>
-            <input matInput type="number" formControlName="hotelId">
+        <h3>{{ editingHotelId ? 'Edit Hotel' : 'Add New Hotel' }}</h3>
+        <form [formGroup]="hotelForm" (ngSubmit)="saveHotel()">
+          <mat-form-field appearance="fill" class="full-width">
+            <mat-label>Hotel Name</mat-label>
+            <input matInput formControlName="name">
           </mat-form-field>
           
-          <mat-form-field appearance="fill">
-            <mat-label>Type</mat-label>
-            <mat-select formControlName="type">
-              <mat-option value="standard">Standard</mat-option>
-              <mat-option value="deluxe">Deluxe</mat-option>
-              <mat-option value="suite">Suite</mat-option>
-            </mat-select>
+          <mat-form-field appearance="fill" class="full-width">
+            <mat-label>Location</mat-label>
+            <input matInput formControlName="location">
           </mat-form-field>
 
-          <mat-form-field appearance="fill">
-            <mat-label>Price</mat-label>
-            <input matInput type="number" formControlName="price">
+          <div class="row">
+            <mat-form-field appearance="fill">
+              <mat-label>Price Range</mat-label>
+              <mat-select formControlName="priceRange">
+                <mat-option value="Budget">Budget</mat-option>
+                <mat-option value="Mid-Range">Mid-Range</mat-option>
+                <mat-option value="Luxury">Luxury</mat-option>
+              </mat-select>
+            </mat-form-field>
+
+            <mat-form-field appearance="fill">
+              <mat-label>Rating</mat-label>
+              <input matInput type="number" formControlName="rating" min="1" max="5">
+            </mat-form-field>
+          </div>
+
+          <mat-form-field appearance="fill" class="full-width">
+            <mat-label>Description</mat-label>
+            <textarea matInput formControlName="description"></textarea>
           </mat-form-field>
+
+          <mat-form-field appearance="fill" class="full-width">
+            <mat-label>Image URL</mat-label>
+            <input matInput formControlName="imageUrl">
+          </mat-form-field>
+
+          <div class="form-actions">
+            <button mat-raised-button color="primary" type="submit" [disabled]="hotelForm.invalid">
+              {{ editingHotelId ? 'Update Hotel' : 'Add Hotel' }}
+            </button>
+            <button mat-button type="button" *ngIf="editingHotelId" (click)="resetHotelForm()">Cancel</button>
+          </div>
+        </form>
+
+        <mat-divider class="divider"></mat-divider>
+
+        <h3>Existing Hotels</h3>
+        <div *ngIf="hotels$ | async as hotels">
+          <mat-table [dataSource]="hotels" class="mat-elevation-z8">
+            <ng-container matColumnDef="id">
+              <th mat-header-cell *matHeaderCellDef> ID </th>
+              <td mat-cell *matCellDef="let element"> {{element.id}} </td>
+            </ng-container>
+
+            <ng-container matColumnDef="name">
+              <th mat-header-cell *matHeaderCellDef> Name </th>
+              <td mat-cell *matCellDef="let element"> {{element.name}} </td>
+            </ng-container>
+
+            <ng-container matColumnDef="location">
+              <th mat-header-cell *matHeaderCellDef> Location </th>
+              <td mat-cell *matCellDef="let element"> {{element.location}} </td>
+            </ng-container>
+
+            <ng-container matColumnDef="actions">
+              <th mat-header-cell *matHeaderCellDef> Actions </th>
+              <td mat-cell *matCellDef="let element">
+                <button mat-icon-button color="primary" (click)="editHotel(element)">
+                  <mat-icon>edit</mat-icon>
+                </button>
+                <button mat-icon-button color="warn" (click)="deleteHotel(element.id)">
+                  <mat-icon>delete</mat-icon>
+                </button>
+              </td>
+            </ng-container>
+
+            <tr mat-header-row *matHeaderRowDef="['id', 'name', 'location', 'actions']"></tr>
+            <tr mat-row *matRowDef="let row; columns: ['id', 'name', 'location', 'actions'];"></tr>
+          </mat-table>
+        </div>
+      </div>
+    </mat-tab>
+
+    <!-- Manage Rooms Tab -->
+    <mat-tab label="Manage Rooms">
+      <div class="tab-content">
+        <h3>{{ editingRoomId ? 'Edit Room' : 'Add New Room' }}</h3>
+        <form [formGroup]="roomForm" (ngSubmit)="saveRoom()">
+          <mat-form-field appearance="fill" class="full-width">
+            <mat-label>Select Hotel</mat-label>
+            <mat-select formControlName="hotelId">
+              <mat-option *ngFor="let hotel of hotels$ | async" [value]="hotel.id">
+                {{ hotel.name }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+          
+          <div class="row">
+            <mat-form-field appearance="fill">
+              <mat-label>Room Type</mat-label>
+              <mat-select formControlName="type">
+                <mat-option value="standard">Standard</mat-option>
+                <mat-option value="deluxe">Deluxe</mat-option>
+                <mat-option value="suite">Suite</mat-option>
+              </mat-select>
+            </mat-form-field>
+
+            <mat-form-field appearance="fill">
+              <mat-label>Price (₹)</mat-label>
+              <input matInput type="number" formControlName="price">
+            </mat-form-field>
+          </div>
 
           <div class="checkboxes">
              <mat-checkbox formControlName="isAvailable">Available</mat-checkbox>
              <mat-checkbox formControlName="isDiscounted">Discounted</mat-checkbox>
           </div>
 
-          <button mat-raised-button color="primary" type="submit" [disabled]="roomForm.invalid">Add Room</button>
+          <div class="form-actions">
+            <button mat-raised-button color="primary" type="submit" [disabled]="roomForm.invalid">
+              {{ editingRoomId ? 'Update Room' : 'Add Room' }}
+            </button>
+            <button mat-button type="button" *ngIf="editingRoomId" (click)="resetRoomForm()">Cancel</button>
+          </div>
         </form>
 
-        <mat-divider style="margin: 20px 0;"></mat-divider>
+        <mat-divider class="divider"></mat-divider>
 
-        <h3>Existing Rooms (Hotel 1 Demo)</h3>
-        <mat-list>
-          <mat-list-item *ngFor="let room of rooms">
-            <span matListItemTitle>{{ room.type | titlecase }} - {{ room.price | currency }}</span>
-            <span matListItemLine>ID: {{ room.id }}</span>
-            <button mat-icon-button color="warn" (click)="deleteRoom(room.id)" matListItemMeta>
-              <mat-icon>delete</mat-icon>
-            </button>
-          </mat-list-item>
-        </mat-list>
+        <h3>Existing Rooms</h3>
+        <div *ngIf="rooms$ | async as rooms">
+          <mat-table [dataSource]="rooms" class="mat-elevation-z8">
+            <ng-container matColumnDef="id">
+              <th mat-header-cell *matHeaderCellDef> ID </th>
+              <td mat-cell *matCellDef="let element"> {{element.id}} </td>
+            </ng-container>
+
+            <ng-container matColumnDef="hotelId">
+              <th mat-header-cell *matHeaderCellDef> Hotel </th>
+              <td mat-cell *matCellDef="let element"> {{ getHotelName(element.hotelId) }} </td>
+            </ng-container>
+
+            <ng-container matColumnDef="type">
+              <th mat-header-cell *matHeaderCellDef> Type </th>
+              <td mat-cell *matCellDef="let element"> {{element.type | titlecase}} </td>
+            </ng-container>
+
+            <ng-container matColumnDef="price">
+              <th mat-header-cell *matHeaderCellDef> Price </th>
+              <td mat-cell *matCellDef="let element"> {{element.price | currency:'INR'}} </td>
+            </ng-container>
+
+            <ng-container matColumnDef="actions">
+              <th mat-header-cell *matHeaderCellDef> Actions </th>
+              <td mat-cell *matCellDef="let element">
+                <button mat-icon-button color="primary" (click)="editRoom(element)">
+                  <mat-icon>edit</mat-icon>
+                </button>
+                <button mat-icon-button color="warn" (click)="deleteRoom(element.id)">
+                  <mat-icon>delete</mat-icon>
+                </button>
+              </td>
+            </ng-container>
+
+            <tr mat-header-row *matHeaderRowDef="['id', 'hotelId', 'type', 'price', 'actions']"></tr>
+            <tr mat-row *matRowDef="let row; columns: ['id', 'hotelId', 'type', 'price', 'actions'];"></tr>
+          </mat-table>
+        </div>
       </div>
     </mat-tab>
     
+    <!-- Reservations Tab -->
     <mat-tab label="Reservations">
       <div class="tab-content">
         <h3>All Bookings</h3>
@@ -78,17 +208,8 @@
               <td mat-cell *matCellDef="let element"> {{element.status}} </td>
             </ng-container>
 
-            <ng-container matColumnDef="actions">
-              <th mat-header-cell *matHeaderCellDef> Actions </th>
-              <td mat-cell *matCellDef="let element">
-                <button mat-icon-button color="warn" (click)="deleteBooking(element.id)">
-                  <mat-icon>delete</mat-icon>
-                </button>
-              </td>
-            </ng-container>
-
-            <tr mat-header-row *matHeaderRowDef="['id', 'hotelId', 'roomId', 'guests', 'status', 'actions']"></tr>
-            <tr mat-row *matRowDef="let row; columns: ['id', 'hotelId', 'roomId', 'guests', 'status', 'actions'];"></tr>
+            <tr mat-header-row *matHeaderRowDef="['id', 'hotelId', 'roomId', 'guests', 'status']"></tr>
+            <tr mat-row *matRowDef="let row; columns: ['id', 'hotelId', 'roomId', 'guests', 'status'];"></tr>
           </mat-table>
         </div>
       </div>

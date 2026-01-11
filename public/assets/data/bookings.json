@@ -4,8 +4,8 @@
     "userId": 1,
     "hotelId": 1,
     "roomId": 103,
-    "checkIn": "2023-12-01",
-    "checkOut": "2023-12-05",
+    "checkIn": "2026-02-01",
+    "checkOut": "2026-02-05",
     "guests": 2,
     "status": "confirmed"
   }

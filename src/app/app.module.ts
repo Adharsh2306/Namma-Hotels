@@ -12,6 +12,7 @@ import { HotelsModule } from './hotels/hotels.module';
 import { BookingModule } from './booking/booking.module';
 import { UserModule } from './user/user.module';
 import { AdminModule } from './admin/admin.module';
+import { AuthModule } from './auth/auth.module';
 
 @NgModule({
   declarations: [
@@ -26,7 +27,8 @@ import { AdminModule } from './admin/admin.module';
     HotelsModule,
     BookingModule,
     UserModule,
-    AdminModule
+    AdminModule,
+    AuthModule
   ],
   providers: [
     provideHttpClient(withInterceptors([httpInterceptor]))

@@ -3,99 +3,84 @@
     "id": 101,
     "hotelId": 1,
     "type": "standard",
-    "price": 200,
+    "price": 12000,
     "isAvailable": true,
-    "isDiscounted": false,
-    "capacity": 2,
-    "size": 25,
-    "features": ["City View", "King Bed", "Mini Bar"]
+    "isDiscounted": false
   },
   {
     "id": 102,
     "hotelId": 1,
     "type": "deluxe",
-    "price": 350,
+    "price": 18000,
     "isAvailable": true,
-    "isDiscounted": true,
-    "capacity": 3,
-    "size": 40,
-    "features": ["Panoramic View", "California King", "Workspace", "Nespresso Machine"]
+    "isDiscounted": true
   },
   {
     "id": 103,
     "hotelId": 1,
     "type": "suite",
-    "price": 500,
+    "price": 35000,
     "isAvailable": false,
-    "isDiscounted": false,
-    "capacity": 4,
-    "size": 65,
-    "features": ["Separate Living Area", "Private Balcony", "Soaking Tub", "Butler Service"]
+    "isDiscounted": false
   },
+
   {
     "id": 201,
     "hotelId": 2,
     "type": "standard",
-    "price": 150,
+    "price": 11000,
     "isAvailable": true,
-    "isDiscounted": false,
-    "capacity": 2,
-    "size": 22,
-    "features": ["Garden View", "Queen Bed", "Air Conditioning"]
+    "isDiscounted": false
   },
   {
     "id": 202,
     "hotelId": 2,
     "type": "deluxe",
-    "price": 250,
+    "price": 16000,
     "isAvailable": true,
-    "isDiscounted": false,
-    "capacity": 2,
-    "size": 30,
-    "features": ["Ocean Side", "King Bed", "Private Terrace"]
+    "isDiscounted": false
   },
-  {
-    "id": 203,
-    "hotelId": 2,
-    "type": "suite",
-    "price": 400,
-    "isAvailable": true,
-    "isDiscounted": true,
-    "capacity": 4,
-    "size": 55,
-    "features": ["Full Ocean View", "Two Bedrooms", "Kitchenette"]
-  },
+
   {
     "id": 301,
     "hotelId": 3,
     "type": "standard",
-    "price": 100,
+    "price": 13000,
     "isAvailable": true,
-    "isDiscounted": true,
-    "capacity": 2,
-    "size": 20,
-    "features": ["Forest View", "Two Twin Beds", "Heater"]
+    "isDiscounted": false
   },
   {
     "id": 302,
     "hotelId": 3,
-    "type": "deluxe",
-    "price": 180,
-    "isAvailable": false,
-    "isDiscounted": false,
-    "capacity": 2,
-    "size": 28,
-    "features": ["Mountain View", "King Bed", "Private Fireplace"]
+    "type": "suite",
+    "price": 40000,
+    "isAvailable": true,
+    "isDiscounted": true
+  },
+
+  {
+    "id": 401,
+    "hotelId": 4,
+    "type": "standard",
+    "price": 3500,
+    "isAvailable": true,
+    "isDiscounted": false
   },
   {
-    "id": 303,
-    "hotelId": 3,
-    "type": "suite",
-    "price": 300,
+    "id": 402,
+    "hotelId": 4,
+    "type": "deluxe",
+    "price": 5000,
     "isAvailable": true,
-    "isDiscounted": false,
-    "capacity": 4,
-    "size": 45,
-    "features": ["Summit View", "Loft Style", "Kitchen Area"]
+    "isDiscounted": false
+  },
+
+  {
+    "id": 501,
+    "hotelId": 5,
+    "type": "standard",
+    "price": 6000,
+    "isAvailable": true,
+    "isDiscounted": true
   }
 ]

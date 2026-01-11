@@ -1,75 +1,117 @@
 [
   {
     "id": 1,
-    "name": "Grand Hotel",
-    "location": "New York",
-    "priceRange": "High",
-    "rating": 4.5,
+    "name": "The Leela Palace Bengaluru",
+    "location": "Old Airport Road, Bangalore",
+    "priceRange": "Luxury",
+    "rating": 4.9,
+    "reviews": 1240,
     "amenities": [
-      { "name": "Free WiFi", "icon": "wifi" },
-      { "name": "Swimming Pool", "icon": "pool" },
-      { "name": "Luxury Spa", "icon": "spa" },
-      { "name": "Fitness Center", "icon": "fitness_center" },
+      { "name": "Spa", "icon": "spa" },
+      { "name": "Outdoor Pool", "icon": "pool" },
       { "name": "Fine Dining", "icon": "restaurant" },
-      { "name": "Sky Bar", "icon": "local_bar" }
+      { "name": "Valet Parking", "icon": "local_parking" },
+      { "name": "Free WiFi", "icon": "wifi" }
     ],
-    "description": "Experience luxury in the heart of New York City. The Grand Hotel offers breathtaking views, exquisite dining, and world-class amenities for the discerning traveler. Our centrally located property provides easy access to all major attractions.",
-    "imageUrl": "https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=1000&auto=format&fit=crop",
+    "description": "Inspired by the Royal Palace of Mysore, this hotel features copper domes and lush gardens. Experience the grandeur of Indian royalty with modern luxury.",
+    "imageUrl": "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80",
     "policies": [
-      "Check-in from 3:00 PM",
-      "Check-out until 11:00 AM",
-      "No smoking in all indoor areas",
+      "Check-in: 2:00 PM",
+      "Check-out: 12:00 PM",
       "No pets allowed",
-      "Cancellation policy varies by room type"
-    ],
-    "reviews": 128
+      "Valid ID required for all guests"
+    ]
   },
   {
     "id": 2,
-    "name": "Seaside Resort",
-    "location": "Miami",
-    "priceRange": "Medium",
-    "rating": 4.2,
+    "name": "ITC Gardenia, a Luxury Collection Hotel",
+    "location": "Residency Road, Bangalore",
+    "priceRange": "Luxury",
+    "rating": 4.8,
+    "reviews": 980,
     "amenities": [
-      { "name": "Beach Access", "icon": "beach_access" },
-      { "name": "Free WiFi", "icon": "wifi" },
-      { "name": "Cocktail Bar", "icon": "local_bar" },
-      { "name": "Surfing Gear", "icon": "surfing" },
-      { "name": "Kids Club", "icon": "child_care" }
+      { "name": "Sustainable", "icon": "eco" },
+      { "name": "Rooftop Pool", "icon": "pool" },
+      { "name": "Award-winning Dining", "icon": "restaurant_menu" },
+      { "name": "Helipad", "icon": "flight" },
+      { "name": "Fitness Center", "icon": "fitness_center" }
     ],
-    "description": "Relax by the ocean at Seaside Resort. Enjoy direct beach access, crystal clear waters, and a vibrant nightlife just steps away. Perfect for families and couples alike seeking a tropical escape.",
-    "imageUrl": "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?q=80&w=1000&auto=format&fit=crop",
+    "description": "Located in the heart of the city, ITC Gardenia is a tribute to the Garden City of Bangalore. It is built with sustainability as a core principle.",
+    "imageUrl": "https://images.unsplash.com/photo-1551882547-ff43c63e1c2a?auto=format&fit=crop&w=800&q=80",
     "policies": [
-      "Check-in from 2:00 PM",
-      "Check-out until 10:00 AM",
-      "Pets allowed upon request (fees apply)",
-      "Daily resort fee covers beach equipment",
-      "Free cancellation up to 48 hours before"
-    ],
-    "reviews": 95
+      "Check-in: 3:00 PM",
+      "Check-out: 12:00 PM",
+      "Green building policies apply",
+      "Non-smoking rooms available"
+    ]
   },
   {
     "id": 3,
-    "name": "Mountain Lodge",
-    "location": "Denver",
-    "priceRange": "Low",
-    "rating": 3.8,
+    "name": "The Ritz-Carlton, Bangalore",
+    "location": "Residency Road, Bangalore",
+    "priceRange": "Luxury",
+    "rating": 4.7,
+    "reviews": 850,
     "amenities": [
-      { "name": "Hiking Trails", "icon": "hiking" },
-      { "name": "Fireplace", "icon": "fireplace" },
-      { "name": "Ski Storage", "icon": "downhill_skiing" },
-      { "name": "Hot Breakfast", "icon": "breakfast_dining" },
-      { "name": "Free Parking", "icon": "local_parking" }
+      { "name": "Rooftop Bar", "icon": "local_bar" },
+      { "name": "Wellness Center", "icon": "self_improvement" },
+      { "name": "Afternoon Tea", "icon": "coffee" },
+      { "name": "City View", "icon": "location_city" },
+      { "name": "Concierge", "icon": "room_service" }
     ],
-    "description": "Escape to the mountains at our cozy Lodge. Perfect for hikers and skiers, featuring warm fireplaces and easy access to world-class trails. A true home away from home in the Rockies.",
-    "imageUrl": "https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?q=80&w=1000&auto=format&fit=crop",
+    "description": "Elegant luxury hotel in the central business district featuring contemporary Indian art and world-class service.",
+    "imageUrl": "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=800&q=80",
     "policies": [
-      "Check-in from 4:00 PM",
-      "Check-out until 11:00 AM",
-      "Pet-friendly property",
-      "Complimentary mountain shuttle service",
-      "Late check-out subject to availability"
+      "Check-in: 2:00 PM",
+      "Check-out: 12:00 PM",
+      "Cancellation policy applies",
+      "Valet parking available"
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Bloom Hub | Koramangala",
+    "location": "Koramangala, Bangalore",
+    "priceRange": "Mid-Range",
+    "rating": 4.3,
+    "reviews": 450,
+    "amenities": [
+      { "name": "WiFi", "icon": "wifi" },
+      { "name": "Cafe", "icon": "local_cafe" },
+      { "name": "Workstation", "icon": "work" },
+      { "name": "Eco-friendly", "icon": "eco" },
+      { "name": "Laundry", "icon": "local_laundry_service" }
     ],
-    "reviews": 76
+    "description": "Vibrant and modern hub for the digital nomad in the heart of Koramangala. Perfect for business and leisure travelers.",
+    "imageUrl": "https://images.unsplash.com/photo-1544124499-58912cbddaad?auto=format&fit=crop&w=800&q=80",
+    "policies": [
+      "Check-in: 12:00 PM",
+      "Check-out: 11:00 AM",
+      "Pets allowed on request",
+      "Breakfast included"
+    ]
+  },
+  {
+    "id": 5,
+    "name": "Gokulam Grand Hotel & Spa",
+    "location": "Mathikere, Bangalore",
+    "priceRange": "Mid-Range",
+    "rating": 4.5,
+    "reviews": 620,
+    "amenities": [
+      { "name": "Spa", "icon": "spa" },
+      { "name": "Gym", "icon": "fitness_center" },
+      { "name": "Multi-cuisine", "icon": "restaurant" },
+      { "name": "Free Parking", "icon": "local_parking" },
+      { "name": "Bar", "icon": "liquor" }
+    ],
+    "description": "Offers classic Indian hospitality with modern amenities near the airport road. A great choice for transit travelers.",
+    "imageUrl": "https://images.unsplash.com/photo-1582719478250-c89cae4df85b?auto=format&fit=crop&w=800&q=80",
+    "policies": [
+      "Check-in: 1:00 PM",
+      "Check-out: 11:00 AM",
+      "Airport shuttle available",
+      "Smart casual dress code for dining"
+    ]
   }
 ]

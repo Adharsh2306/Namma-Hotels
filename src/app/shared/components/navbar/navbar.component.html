@@ -1,18 +1,37 @@
-<mat-toolbar color="primary">
-  <span>Hotel Manager</span>
-  <span class="spacer"></span>
-  <button mat-button routerLink="/hotels" routerLinkActive="active-link">Hotels</button>
+<mat-toolbar color="primary" class="navbar">
+  <div class="navbar-container">
+    <a routerLink="/" class="brand">
+      <mat-icon>hotel</mat-icon>
+      <span class="brand-text">Namma Hotels</span>
+    </a>
+    
+    <span class="spacer"></span>
+    
+    <div class="nav-links">
+      <a mat-button routerLink="/hotels" routerLinkActive="active-link" [routerLinkActiveOptions]="{exact: true}">
+        <mat-icon>search</mat-icon> Find Hotels
+      </a>
 
-  <ng-container *ngIf="currentUser$ | async as user; else loginButton">
-    <button mat-button routerLink="/book" routerLinkActive="active-link">Book Now</button>
-    <button mat-button routerLink="/dashboard" routerLinkActive="active-link">Dashboard</button>
-    <button *ngIf="user.isAdmin" mat-button routerLink="/admin" routerLinkActive="active-link">
-      Admin
-    </button>
-    <button mat-button (click)="logout()">Logout</button>
-  </ng-container>
+      <ng-container *ngIf="currentUser$ | async as user; else loginLink">
+        <a mat-button routerLink="/book" routerLinkActive="active-link">
+          <mat-icon>book_online</mat-icon> Book Now
+        </a>
+        <a mat-button routerLink="/dashboard" routerLinkActive="active-link">
+          <mat-icon>dashboard</mat-icon> Dashboard
+        </a>
+        <a *ngIf="user.isAdmin" mat-button routerLink="/admin" routerLinkActive="active-link" class="admin-link">
+          <mat-icon>admin_panel_settings</mat-icon> Admin
+        </a>
+        <button mat-button (click)="logout()">
+          <mat-icon>logout</mat-icon> Logout
+        </button>
+      </ng-container>
 
-  <ng-template #loginButton>
-    <button mat-button routerLink="/login" routerLinkActive="active-link">Login</button>
-  </ng-template>
+      <ng-template #loginLink>
+        <a mat-button routerLink="/login" routerLinkActive="active-link">
+          <mat-icon>login</mat-icon> Login
+        </a>
+      </ng-template>
+    </div>
+  </div>
 </mat-toolbar>
