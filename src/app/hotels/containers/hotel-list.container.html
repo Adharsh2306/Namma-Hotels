@@ -1,36 +1,26 @@
 <div class="hotel-list-container">
-  <div class="page-hero">
+  <div class="hero-section">
     <div class="hero-content">
-      <h1>Discover Your Perfect Stay</h1>
-      <p>Browse our collection of premium hotels and find your ideal getaway</p>
+      <h1>Find Your Next Adventure</h1>
+      <p>Discover top-rated hotels around the world.</p>
+      <button mat-raised-button color="accent" (click)="scrollToHotels()">Explore Hotels</button>
     </div>
   </div>
-  
-  <div class="content-wrapper">
+
+  <div class="content-wrapper" id="hotels-section">
     <div class="section-header">
-      <h2>Featured Hotels</h2>
-      <p>Handpicked accommodations for an unforgettable experience</p>
+      <h2>Featured Stays</h2>
+      <p>Handpicked for quality and comfort.</p>
     </div>
-    
+
     <div class="grid" *ngIf="hotels$ | async as hotels; else loading">
-      <app-hotel-card 
-        *ngFor="let hotel of hotels; let i = index" 
-        [hotel]="hotel"
-        class="fade-in"
-        [style.animation-delay]="(i * 0.1) + 's'">
-      </app-hotel-card>
-      
-      <div *ngIf="hotels.length === 0" class="empty-state">
-        <mat-icon>hotel</mat-icon>
-        <h3>No Hotels Available</h3>
-        <p>Check back soon for new listings!</p>
-      </div>
+      <app-hotel-card *ngFor="let hotel of hotels" [hotel]="hotel" class="hotel-item"></app-hotel-card>
     </div>
-    
+
     <ng-template #loading>
       <div class="loading-container">
-        <mat-spinner diameter="48"></mat-spinner>
-        <p>Loading hotels...</p>
+        <mat-spinner diameter="40"></mat-spinner>
+        <p>Loading amazing places...</p>
       </div>
     </ng-template>
   </div>

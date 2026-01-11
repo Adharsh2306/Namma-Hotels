@@ -1,147 +1,80 @@
 .hotel-list-container {
   min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
-.page-hero {
-  background: linear-gradient(135deg, #1976d2 0%, #1565c0 50%, #0d47a1 100%);
-  padding: 60px 24px;
-  margin: -24px -24px 0 -24px;
-  color: white;
+.hero-section {
+  background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?q=80&w=1920&auto=format&fit=crop');
+  background-size: cover;
+  background-position: center;
+  height: 500px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   text-align: center;
-  position: relative;
-  overflow: hidden;
-  
-  &::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="8"/></svg>') repeat;
-    background-size: 100px 100px;
-  }
+  color: white;
+  margin-bottom: 40px;
 }
 
-.hero-content {
-  position: relative;
-  z-index: 1;
-  max-width: 600px;
-  margin: 0 auto;
-  
-  h1 {
-    font-size: 2.5rem;
-    font-weight: 700;
-    margin-bottom: 12px;
-    color: white;
-  }
-  
-  p {
-    font-size: 1.1rem;
-    opacity: 0.9;
-    color: rgba(255, 255, 255, 0.9);
-    margin: 0;
-  }
+.hero-content h1 {
+  font-size: 3.5rem;
+  margin-bottom: 1rem;
+  font-weight: 700;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+}
+
+.hero-content p {
+  font-size: 1.5rem;
+  margin-bottom: 2rem;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.6);
 }
 
 .content-wrapper {
-  max-width: 1400px;
+  max-width: 1200px;
   margin: 0 auto;
-  padding: 40px 0;
+  padding: 0 20px;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .section-header {
-  margin-bottom: 32px;
-  
-  h2 {
-    font-size: 1.75rem;
-    font-weight: 600;
-    margin-bottom: 8px;
-    color: #212121;
-  }
-  
-  p {
-    color: #757575;
-    margin: 0;
-  }
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.section-header h2 {
+  font-size: 2.5rem;
+  color: #333;
+  margin-bottom: 0.5rem;
+}
+
+.section-header p {
+  color: #666;
+  font-size: 1.1rem;
 }
 
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-  gap: 28px;
+  gap: 30px;
+  padding-bottom: 60px;
 }
 
-.fade-in {
-  opacity: 0;
-  animation: fadeInUp 0.5s ease forwards;
+.hotel-item {
+  transition: transform 0.3s ease;
 }
 
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.hotel-item:hover {
+  transform: translateY(-5px);
 }
 
 .loading-container {
-  grid-column: 1 / -1;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 80px;
-  color: #757575;
-  
-  p {
-    margin-top: 16px;
-  }
-}
-
-.empty-state {
-  grid-column: 1 / -1;
-  text-align: center;
-  padding: 80px 24px;
-  
-  mat-icon {
-    font-size: 80px;
-    width: 80px;
-    height: 80px;
-    color: #bdbdbd;
-    margin-bottom: 16px;
-  }
-  
-  h3 {
-    font-size: 1.5rem;
-    color: #424242;
-    margin-bottom: 8px;
-  }
-  
-  p {
-    color: #757575;
-  }
-}
-
-@media (max-width: 768px) {
-  .page-hero {
-    padding: 40px 16px;
-    margin: -16px -16px 0 -16px;
-    
-    h1 {
-      font-size: 1.75rem;
-    }
-    
-    p {
-      font-size: 1rem;
-    }
-  }
-  
-  .grid {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
+  height: 200px;
+  gap: 1rem;
+  color: #666;
 }

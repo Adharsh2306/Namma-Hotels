@@ -17,4 +17,11 @@ export class HotelListContainerComponent implements OnInit {
   ngOnInit() {
     this.hotels$ = this.hotelService.getHotels();
   }
+
+  scrollToHotels() {
+    const element = document.getElementById('hotels-section');
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
+  }
 }

@@ -7,4 +7,6 @@ export interface Hotel {
   amenities: string[];
   description: string;
   imageUrl: string;
+  policies?: string[];
+  reviews?: number;
 }
