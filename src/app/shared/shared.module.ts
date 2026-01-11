@@ -1,0 +1,73 @@
+import { NgModule } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { RouterModule } from '@angular/router';
+
+import { MatButtonModule } from '@angular/material/button';
+import { MatCardModule } from '@angular/material/card';
+import { MatDialogModule } from '@angular/material/dialog';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatIconModule } from '@angular/material/icon';
+import { MatInputModule } from '@angular/material/input';
+import { MatListModule } from '@angular/material/list';
+import { MatSelectModule } from '@angular/material/select';
+import { MatSnackBarModule } from '@angular/material/snack-bar';
+import { MatTableModule } from '@angular/material/table';
+import { MatToolbarModule } from '@angular/material/toolbar';
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatNativeDateModule } from '@angular/material/core';
+
+import { NavbarComponent } from './components/navbar/navbar.component';
+import { PriceFilterPipe } from './pipes/price-filter.pipe';
+import { RatingFilterPipe } from './pipes/rating-filter.pipe';
+import { LocationFilterPipe } from './pipes/location-filter.pipe';
+import { FullyBookedDirective } from './directives/fully-booked.directive';
+import { DiscountedRoomDirective } from './directives/discounted-room.directive';
+
+const MATERIAL_MODULES = [
+  MatButtonModule,
+  MatCardModule,
+  MatDialogModule,
+  MatFormFieldModule,
+  MatIconModule,
+  MatInputModule,
+  MatListModule,
+  MatSelectModule,
+  MatSnackBarModule,
+  MatTableModule,
+  MatToolbarModule,
+  MatDatepickerModule,
+  MatNativeDateModule
+];
+
+@NgModule({
+  declarations: [
+    NavbarComponent,
+    PriceFilterPipe,
+    RatingFilterPipe,
+    LocationFilterPipe,
+    FullyBookedDirective,
+    DiscountedRoomDirective
+  ],
+  imports: [
+    CommonModule,
+    RouterModule,
+    FormsModule,
+    ReactiveFormsModule,
+    ...MATERIAL_MODULES
+  ],
+  exports: [
+    CommonModule,
+    FormsModule,
+    ReactiveFormsModule,
+    RouterModule,
+    NavbarComponent,
+    PriceFilterPipe,
+    RatingFilterPipe,
+    LocationFilterPipe,
+    FullyBookedDirective,
+    DiscountedRoomDirective,
+    ...MATERIAL_MODULES
+  ]
+})
+export class SharedModule { }
