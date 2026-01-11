@@ -3,6 +3,8 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { BookingService } from '../../../core/services/booking.service';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { MatDialog } from '@angular/material/dialog';
+import { BookingConfirmDialogComponent } from '../../../shared/components/booking-confirm-dialog/booking-confirm-dialog.component';
 
 @Component({
   selector: 'app-booking-form',
@@ -20,7 +22,8 @@ export class BookingFormComponent implements OnInit {
     private route: ActivatedRoute,
     private router: Router,
     private bookingService: BookingService,
-    private snackBar: MatSnackBar
+    private snackBar: MatSnackBar,
+    private dialog: MatDialog
   ) {
     this.bookingForm = this.fb.group({
       name: ['', Validators.required],
@@ -46,18 +49,34 @@ export class BookingFormComponent implements OnInit {
 
   onSubmit() {
     if (this.bookingForm.valid) {
-      const bookingData = {
-        ...this.bookingForm.value,
-        hotelId: this.hotelId,
-        roomId: this.roomId,
-        userId: 1, // Mock user ID
-        status: 'confirmed'
-      };
+      const dialogRef = this.dialog.open(BookingConfirmDialogComponent, {
+        width: '400px',
+        data: {
+          ...this.bookingForm.value,
+          price: 200 // Mock price, ideally fetched from room service
+        }
+      });
 
-      this.bookingService.createBooking(bookingData).subscribe(() => {
-        this.snackBar.open('Booking Confirmed!', 'Close', { duration: 3000 });
-        this.router.navigate(['/dashboard']);
+      dialogRef.afterClosed().subscribe(result => {
+        if (result) {
+          this.processBooking();
+        }
       });
     }
+  }
+
+  processBooking() {
+    const bookingData = {
+      ...this.bookingForm.value,
+      hotelId: this.hotelId,
+      roomId: this.roomId,
+      userId: 1, // Mock user ID
+      status: 'confirmed'
+    };
+
+    this.bookingService.createBooking(bookingData).subscribe(() => {
+      this.snackBar.open('Booking Confirmed!', 'Close', { duration: 3000 });
+      this.router.navigate(['/dashboard']);
+    });
   }
 }

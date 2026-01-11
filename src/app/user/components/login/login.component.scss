@@ -2,11 +2,15 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 80vh;
+  min-height: 80vh;
+  padding: 20px;
 }
 mat-card {
   width: 100%;
   max-width: 400px;
+}
+.tab-content {
+  padding: 20px;
 }
 .full-width {
   width: 100%;

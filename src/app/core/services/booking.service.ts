@@ -26,4 +26,9 @@ export class BookingService {
     console.log('Mock create booking:', booking);
     return of(booking);
   }
+
+  deleteBooking(id: number): Observable<boolean> {
+    console.log('Mock delete booking:', id);
+    return of(true);
+  }
 }

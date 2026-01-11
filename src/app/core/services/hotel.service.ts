@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { Observable, of } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { Hotel } from '../../models/hotel.model';
 import { Room } from '../../models/room.model';
@@ -27,5 +27,10 @@ export class HotelService {
     return this.http.get<Room[]>(`${this.dataPath}/rooms.json`).pipe(
       map(rooms => rooms.filter(r => r.hotelId === hotelId))
     );
+  }
+
+  deleteRoom(id: number): Observable<boolean> {
+    console.log('Mock delete room:', id);
+    return of(true);
   }
 }

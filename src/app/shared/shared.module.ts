@@ -27,6 +27,7 @@ import { RatingFilterPipe } from './pipes/rating-filter.pipe';
 import { LocationFilterPipe } from './pipes/location-filter.pipe';
 import { FullyBookedDirective } from './directives/fully-booked.directive';
 import { DiscountedRoomDirective } from './directives/discounted-room.directive';
+import { BookingConfirmDialogComponent } from './components/booking-confirm-dialog/booking-confirm-dialog.component';
 
 const MATERIAL_MODULES = [
   MatButtonModule,
@@ -56,6 +57,7 @@ const MATERIAL_MODULES = [
     LocationFilterPipe,
     FullyBookedDirective,
     DiscountedRoomDirective,
+    BookingConfirmDialogComponent,
   ],
   imports: [CommonModule, RouterModule, FormsModule, ReactiveFormsModule, ...MATERIAL_MODULES],
   exports: [

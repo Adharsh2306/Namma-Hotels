@@ -14,6 +14,13 @@ export class LoginComponent {
     username: '',
     password: ''
   };
+  
+  signupData = {
+    username: '',
+    email: '',
+    password: '',
+    confirmPassword: ''
+  };
 
   constructor(
     private authService: AuthService,
@@ -21,7 +28,7 @@ export class LoginComponent {
     private snackBar: MatSnackBar
   ) {}
 
-  onSubmit() {
+  onLoginSubmit() {
     this.authService.login(this.credentials.username, this.credentials.password)
       .subscribe(success => {
         if (success) {
@@ -31,5 +38,15 @@ export class LoginComponent {
           this.snackBar.open('Invalid credentials', 'Close', { duration: 3000 });
         }
       });
+  }
+
+  onSignupSubmit() {
+    if (this.signupData.password !== this.signupData.confirmPassword) {
+      this.snackBar.open('Passwords do not match', 'Close', { duration: 3000 });
+      return;
+    }
+    // Mock Signup
+    this.snackBar.open('Sign up successful! Please login.', 'Close', { duration: 3000 });
+    // Switch to login tab or reset form (Logic to switch tab would require viewchild or variable, simpler to just notify)
   }
 }
