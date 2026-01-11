@@ -1,0 +1,6 @@
+<div class="hotel-list-container">
+  <h2>Our Hotels</h2>
+  <div class="grid">
+    <app-hotel-card *ngFor="let hotel of hotels$ | async" [hotel]="hotel"></app-hotel-card>
+  </div>
+</div>

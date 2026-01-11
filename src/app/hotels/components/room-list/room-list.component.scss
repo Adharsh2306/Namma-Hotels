@@ -1,0 +1,12 @@
+.room-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.room-card {
+  margin-bottom: 10px;
+}
+.error {
+  color: red;
+  font-weight: bold;
+}

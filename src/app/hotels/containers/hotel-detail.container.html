@@ -1,0 +1,23 @@
+<div *ngIf="hotel$ | async as hotel" class="hotel-detail">
+  <img [src]="hotel.imageUrl" [alt]="hotel.name" class="cover-image">
+  <h1>{{ hotel.name }}</h1>
+  <p>{{ hotel.location }}</p>
+  <p>{{ hotel.description }}</p>
+  
+  <div class="amenities">
+    <span *ngFor="let amenity of hotel.amenities" class="badge">{{ amenity }}</span>
+  </div>
+
+  <mat-divider></mat-divider>
+  
+  <h3>Rooms</h3>
+  <nav mat-tab-nav-bar [tabPanel]="tabPanel">
+    <a mat-tab-link routerLink="rooms/standard" routerLinkActive="active">Standard</a>
+    <a mat-tab-link routerLink="rooms/deluxe" routerLinkActive="active">Deluxe</a>
+    <a mat-tab-link routerLink="rooms/suite" routerLinkActive="active">Suite</a>
+  </nav>
+  
+  <mat-tab-nav-panel #tabPanel>
+    <router-outlet></router-outlet>
+  </mat-tab-nav-panel>
+</div>
