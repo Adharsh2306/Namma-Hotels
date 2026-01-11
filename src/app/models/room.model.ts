@@ -5,4 +5,7 @@ export interface Room {
   price: number;
   isAvailable: boolean;
   isDiscounted: boolean;
+  capacity: number;
+  size: number;
+  features: string[];
 }

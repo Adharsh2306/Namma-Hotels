@@ -29,16 +29,16 @@
           <div class="room-features">
             <div class="feature">
               <mat-icon>people</mat-icon>
-              <span
-                >Up to {{ room.type === 'suite' ? 4 : room.type === 'deluxe' ? 3 : 2 }} guests</span
-              >
+              <span>Up to {{ room.capacity }} guests</span>
             </div>
             <div class="feature">
               <mat-icon>square_foot</mat-icon>
-              <span
-                >{{ room.type === 'suite' ? '50' : room.type === 'deluxe' ? '35' : '25' }} m²</span
-              >
+              <span>{{ room.size }} m²</span>
             </div>
+          </div>
+
+          <div class="additional-features">
+            <span *ngFor="let feat of room.features" class="feature-tag">{{ feat }}</span>
           </div>
 
           <div class="room-status">

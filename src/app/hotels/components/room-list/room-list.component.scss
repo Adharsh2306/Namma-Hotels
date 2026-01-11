@@ -88,28 +88,26 @@ mat-card-content {
 .room-features {
   display: flex;
   gap: 20px;
-  margin-bottom: 16px;
-  padding-bottom: 16px;
-  border-bottom: 1px solid #e0e0e0;
+  margin-bottom: 15px;
 }
 
-.feature {
+.additional-features {
   display: flex;
-  align-items: center;
-  gap: 6px;
-  color: #616161;
-  font-size: 0.9rem;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 15px;
+}
 
-  mat-icon {
-    font-size: 18px;
-    width: 18px;
-    height: 18px;
-    color: #9e9e9e;
-  }
+.feature-tag {
+  background: #f0f0f0;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  color: #555;
 }
 
 .room-status {
-  margin-bottom: 12px;
+  margin-top: 15px;
 }
 
 .status-badge {

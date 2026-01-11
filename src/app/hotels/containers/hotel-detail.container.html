@@ -21,8 +21,8 @@
           <h3>Amenities</h3>
           <div class="amenities-grid">
             <div *ngFor="let amenity of hotel.amenities" class="amenity-item">
-              <mat-icon color="primary">check_circle</mat-icon>
-              <span>{{ amenity }}</span>
+              <mat-icon color="primary">{{ amenity.icon }}</mat-icon>
+              <span>{{ amenity.name }}</span>
             </div>
           </div>
         </mat-card-content>

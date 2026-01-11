@@ -5,14 +5,22 @@
     "location": "New York",
     "priceRange": "High",
     "rating": 4.5,
-    "amenities": ["WiFi", "Pool", "Spa", "Gym", "Restaurant", "Bar"],
-    "description": "Experience luxury in the heart of New York City. The Grand Hotel offers breathtaking views, exquisite dining, and world-class amenities for the discerning traveler.",
+    "amenities": [
+      { "name": "Free WiFi", "icon": "wifi" },
+      { "name": "Swimming Pool", "icon": "pool" },
+      { "name": "Luxury Spa", "icon": "spa" },
+      { "name": "Fitness Center", "icon": "fitness_center" },
+      { "name": "Fine Dining", "icon": "restaurant" },
+      { "name": "Sky Bar", "icon": "local_bar" }
+    ],
+    "description": "Experience luxury in the heart of New York City. The Grand Hotel offers breathtaking views, exquisite dining, and world-class amenities for the discerning traveler. Our centrally located property provides easy access to all major attractions.",
     "imageUrl": "https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=1000&auto=format&fit=crop",
     "policies": [
-      "Check-in: 3:00 PM",
-      "Check-out: 11:00 AM",
+      "Check-in from 3:00 PM",
+      "Check-out until 11:00 AM",
+      "No smoking in all indoor areas",
       "No pets allowed",
-      "Non-smoking rooms"
+      "Cancellation policy varies by room type"
     ],
     "reviews": 128
   },
@@ -22,14 +30,21 @@
     "location": "Miami",
     "priceRange": "Medium",
     "rating": 4.2,
-    "amenities": ["WiFi", "Beach Access", "Bar", "Water Sports", "Kids Club"],
-    "description": "Relax by the ocean at Seaside Resort. Enjoy direct beach access, crystal clear waters, and a vibrant nightlife just steps away.",
+    "amenities": [
+      { "name": "Beach Access", "icon": "beach_access" },
+      { "name": "Free WiFi", "icon": "wifi" },
+      { "name": "Cocktail Bar", "icon": "local_bar" },
+      { "name": "Surfing Gear", "icon": "surfing" },
+      { "name": "Kids Club", "icon": "child_care" }
+    ],
+    "description": "Relax by the ocean at Seaside Resort. Enjoy direct beach access, crystal clear waters, and a vibrant nightlife just steps away. Perfect for families and couples alike seeking a tropical escape.",
     "imageUrl": "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?q=80&w=1000&auto=format&fit=crop",
     "policies": [
-      "Check-in: 2:00 PM",
-      "Check-out: 10:00 AM",
-      "Pets allowed (fee applies)",
-      "Resort fee applies"
+      "Check-in from 2:00 PM",
+      "Check-out until 10:00 AM",
+      "Pets allowed upon request (fees apply)",
+      "Daily resort fee covers beach equipment",
+      "Free cancellation up to 48 hours before"
     ],
     "reviews": 95
   },
@@ -39,14 +54,21 @@
     "location": "Denver",
     "priceRange": "Low",
     "rating": 3.8,
-    "amenities": ["WiFi", "Hiking Trails", "Fireplace", "Ski Storage", "Breakfast Included"],
-    "description": "Escape to the mountains at our cozy Lodge. Perfect for hikers and skiers, featuring warm fireplaces and easy access to trails.",
+    "amenities": [
+      { "name": "Hiking Trails", "icon": "hiking" },
+      { "name": "Fireplace", "icon": "fireplace" },
+      { "name": "Ski Storage", "icon": "downhill_skiing" },
+      { "name": "Hot Breakfast", "icon": "breakfast_dining" },
+      { "name": "Free Parking", "icon": "local_parking" }
+    ],
+    "description": "Escape to the mountains at our cozy Lodge. Perfect for hikers and skiers, featuring warm fireplaces and easy access to world-class trails. A true home away from home in the Rockies.",
     "imageUrl": "https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?q=80&w=1000&auto=format&fit=crop",
     "policies": [
-      "Check-in: 4:00 PM",
-      "Check-out: 11:00 AM",
-      "Pet-friendly",
-      "Free parking"
+      "Check-in from 4:00 PM",
+      "Check-out until 11:00 AM",
+      "Pet-friendly property",
+      "Complimentary mountain shuttle service",
+      "Late check-out subject to availability"
     ],
     "reviews": 76
   }
