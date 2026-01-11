@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { Observable } from 'rxjs';
+import { Observable, combineLatest } from 'rxjs';
+import { map } from 'rxjs/operators';
 import { Booking } from '../../models/booking.model';
 import { Room } from '../../models/room.model';
 import { Hotel } from '../../models/hotel.model';
@@ -21,11 +22,13 @@ export class AdminPanelContainerComponent implements OnInit {
   
   roomForm: FormGroup;
   hotelForm: FormGroup;
-
+  
   editingHotelId: number | null = null;
   editingRoomId: number | null = null;
   
   hotelMap: { [id: number]: string } = {};
+
+  dashboardStats$: Observable<any>;
 
   constructor(
     private bookingService: BookingService,
@@ -36,6 +39,31 @@ export class AdminPanelContainerComponent implements OnInit {
     this.bookings$ = this.bookingService.getBookings();
     this.hotels$ = this.hotelService.getHotels();
     this.rooms$ = this.hotelService.getAllRooms();
+
+    // Calculate Stats
+    this.dashboardStats$ = combineLatest([
+      this.bookings$,
+      this.hotels$,
+      this.rooms$
+    ]).pipe(
+      map(([bookings, hotels, rooms]: [Booking[], Hotel[], Room[]]) => {
+        const totalRevenue = bookings
+          .filter(b => b.status === 'confirmed')
+          .reduce((acc, curr) => acc + (curr.totalPrice || 0), 0);
+        
+        const activeBookings = bookings.filter(b => b.status === 'confirmed').length;
+        const pendingBookings = bookings.filter(b => b.status === 'pending').length;
+
+        return {
+          totalHotels: hotels.length,
+          totalRooms: rooms.length,
+          totalBookings: bookings.length,
+          activeBookings,
+          pendingBookings,
+          revenue: totalRevenue
+        };
+      })
+    );
 
     this.roomForm = this.fb.group({
       hotelId: ['', Validators.required],

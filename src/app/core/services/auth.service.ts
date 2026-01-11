@@ -59,4 +59,10 @@ export class AuthService {
   isLoggedIn(): boolean {
     return !!this.currentUserSubject.value;
   }
+
+  updateProfile(updatedUser: User): Observable<User> {
+    this.currentUserSubject.next(updatedUser);
+    localStorage.setItem('currentUser', JSON.stringify(updatedUser));
+    return of(updatedUser);
+  }
 }

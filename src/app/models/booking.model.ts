@@ -6,6 +6,6 @@ export interface Booking {
   checkIn: string;
   checkOut: string;
   guests: number;
-  status: 'confirmed' | 'cancelled';
+  status: 'confirmed' | 'cancelled' | 'pending';
   totalPrice: number;
 }

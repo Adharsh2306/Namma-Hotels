@@ -40,6 +40,14 @@
     "isAvailable": true,
     "isDiscounted": false
   },
+  {
+    "id": 203,
+    "hotelId": 2,
+    "type": "suite",
+    "price": 30000,
+    "isAvailable": true,
+    "isDiscounted": true
+  },
 
   {
     "id": 301,
@@ -52,6 +60,14 @@
   {
     "id": 302,
     "hotelId": 3,
+    "type": "deluxe",
+    "price": 19000,
+    "isAvailable": true,
+    "isDiscounted": false
+  },
+  {
+    "id": 303,
+    "hotelId": 3,
     "type": "suite",
     "price": 40000,
     "isAvailable": true,
@@ -62,7 +78,7 @@
     "id": 401,
     "hotelId": 4,
     "type": "standard",
-    "price": 3500,
+    "price": 14000,
     "isAvailable": true,
     "isDiscounted": false
   },
@@ -70,17 +86,109 @@
     "id": 402,
     "hotelId": 4,
     "type": "deluxe",
-    "price": 5000,
-    "isAvailable": true,
+    "price": 21000,
+    "isAvailable": false,
     "isDiscounted": false
+  },
+  {
+    "id": 403,
+    "hotelId": 4,
+    "type": "suite",
+    "price": 38000,
+    "isAvailable": true,
+    "isDiscounted": true
   },
 
   {
     "id": 501,
     "hotelId": 5,
     "type": "standard",
-    "price": 6000,
+    "price": 12500,
+    "isAvailable": true,
+    "isDiscounted": false
+  },
+  {
+    "id": 502,
+    "hotelId": 5,
+    "type": "deluxe",
+    "price": 18500,
     "isAvailable": true,
     "isDiscounted": true
+  },
+
+  {
+    "id": 601,
+    "hotelId": 6,
+    "type": "standard",
+    "price": 3500,
+    "isAvailable": true,
+    "isDiscounted": false
+  },
+  {
+    "id": 602,
+    "hotelId": 6,
+    "type": "deluxe",
+    "price": 5200,
+    "isAvailable": true,
+    "isDiscounted": false
+  },
+
+  {
+    "id": 701,
+    "hotelId": 7,
+    "type": "standard",
+    "price": 5500,
+    "isAvailable": true,
+    "isDiscounted": false
+  },
+  {
+    "id": 702,
+    "hotelId": 7,
+    "type": "deluxe",
+    "price": 7800,
+    "isAvailable": true,
+    "isDiscounted": true
+  },
+
+  {
+    "id": 801,
+    "hotelId": 8,
+    "type": "standard",
+    "price": 6000,
+    "isAvailable": true,
+    "isDiscounted": false
+  },
+  {
+    "id": 802,
+    "hotelId": 8,
+    "type": "deluxe",
+    "price": 8800,
+    "isAvailable": true,
+    "isDiscounted": false
+  },
+  {
+    "id": 803,
+    "hotelId": 8,
+    "type": "suite",
+    "price": 15000,
+    "isAvailable": false,
+    "isDiscounted": false
+  },
+
+  {
+    "id": 901,
+    "hotelId": 9,
+    "type": "standard",
+    "price": 2800,
+    "isAvailable": true,
+    "isDiscounted": true
+  },
+  {
+    "id": 902,
+    "hotelId": 9,
+    "type": "deluxe",
+    "price": 4500,
+    "isAvailable": true,
+    "isDiscounted": false
   }
 ]

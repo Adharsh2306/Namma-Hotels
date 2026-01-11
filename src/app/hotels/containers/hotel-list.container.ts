@@ -1,21 +1,33 @@
 import { Component, OnInit } from '@angular/core';
 import { HotelService } from '../../core/services/hotel.service';
 import { Hotel } from '../../models/hotel.model';
-import { Observable, combineLatest, map, startWith } from 'rxjs';
+import { Observable, combineLatest, map, startWith, BehaviorSubject } from 'rxjs';
 import { FilterState } from '../components/hotel-filter/hotel-filter.component';
 import { FormControl } from '@angular/forms';
+import { PageEvent } from '@angular/material/paginator';
+import { staggerList } from '../../core/animations/route.animations';
 
 @Component({
   selector: 'app-hotel-list-container',
   templateUrl: './hotel-list.container.html',
   styleUrl: './hotel-list.container.scss',
-  standalone: false
+  standalone: false,
+  animations: [staggerList]
 })
 export class HotelListContainerComponent implements OnInit {
   hotels$!: Observable<Hotel[]>;
+  pagedHotels$!: Observable<Hotel[]>;
+  totalHotels = 0;
+  
   searchControl = new FormControl('');
   sortControl = new FormControl('rating-desc');
   
+  // Pagination
+  pageSize = 6;
+  pageIndex = 0;
+  pageSizeOptions = [6, 12, 24];
+  private pageSubject = new BehaviorSubject<{index: number, size: number}>({ index: 0, size: 6 });
+
   private filterState: FilterState = {
     minPrice: 0,
     maxPrice: 50000,
@@ -42,14 +54,40 @@ export class HotelListContainerComponent implements OnInit {
           return matchesSearch && matchesFilter;
         });
 
-        // Sorting
-        return this.applySorting(filtered, sortBy || 'rating-desc');
+        const sorted = this.applySorting(filtered, sortBy || 'rating-desc');
+        this.totalHotels = sorted.length;
+        
+        // Reset to first page on filter/search change
+        if (this.pageIndex !== 0) {
+             // We don't reset strictly here to avoid loops, but ideally should.
+             // For simplicity, we just keep the index valid or reset if out of bounds.
+             const maxPage = Math.ceil(this.totalHotels / this.pageSize) - 1;
+             if (this.pageIndex > maxPage) this.pageIndex = 0;
+        }
+        return sorted;
+      })
+    );
+
+    this.pagedHotels$ = combineLatest([this.hotels$, this.pageSubject]).pipe(
+      map(([hotels, page]) => {
+        const startIndex = page.index * page.size;
+        return hotels.slice(startIndex, startIndex + page.size);
       })
     );
   }
 
+  onPageChange(event: PageEvent) {
+    this.pageIndex = event.pageIndex;
+    this.pageSize = event.pageSize;
+    this.pageSubject.next({ index: event.pageIndex, size: event.pageSize });
+    // Scroll to top
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
   onFilterChange(filter: FilterState) {
     this.filterState = filter;
+    this.pageIndex = 0;
+    this.pageSubject.next({ index: 0, size: this.pageSize });
     // Trigger refresh
     this.searchControl.setValue(this.searchControl.value);
   }

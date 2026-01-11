@@ -3,87 +3,154 @@
   height: 100%;
   display: flex;
   flex-direction: column;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  cursor: pointer;
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 14px 28px rgba(0,0,0,0.1), 0 10px 10px rgba(0,0,0,0.08);
+
+    .image-container img {
+      transform: scale(1.05);
+    }
+  }
 }
 
 .image-container {
   position: relative;
+  overflow: hidden;
+  height: 220px;
   
   img {
-    height: 200px;
+    height: 100%;
     width: 100%;
     object-fit: cover;
+    transition: transform 0.5s ease;
   }
 
   .favorite-btn {
     position: absolute;
-    top: 10px;
-    right: 10px;
-    background: rgba(255, 255, 255, 0.8);
-    color: #666;
+    top: 12px;
+    right: 12px;
+    background: rgba(255, 255, 255, 0.9);
+    color: #757575;
+    transition: all 0.2s ease;
+    
+    &:hover {
+      background: white;
+      transform: scale(1.1);
+    }
     
     &.active {
       color: #e91e63;
       background: white;
     }
+    
+    mat-icon {
+      font-size: 20px;
+      width: 20px;
+      height: 20px;
+      line-height: 20px;
+    }
+  }
+}
+
+mat-card-header {
+  padding: 16px 16px 8px;
+  
+  mat-card-title {
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.4;
+    margin-bottom: 4px;
+  }
+  
+  mat-card-subtitle {
+    font-size: 14px;
+    color: #666;
   }
 }
 
 mat-card-content {
   flex-grow: 1;
-  padding-top: 10px;
+  padding: 0 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
 .info-row {
   display: flex;
   align-items: center;
-  gap: 5px;
-  margin-bottom: 8px;
+  gap: 8px;
   
   .rating {
     display: flex;
     align-items: center;
-    font-weight: bold;
-    color: #fbc02d;
+    font-weight: 600;
+    color: #2e3c42;
+    background: #fff9c4;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 13px;
     
     mat-icon {
-      font-size: 18px;
-      width: 18px;
-      height: 18px;
-      margin-right: 2px;
+      font-size: 16px;
+      width: 16px;
+      height: 16px;
+      margin-right: 4px;
+      color: #fbc02d;
     }
   }
   
   .reviews {
-    color: #666;
-    font-size: 0.9em;
+    color: #757575;
+    font-size: 13px;
   }
 }
 
 .amenities-preview {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px;
-  margin-bottom: 10px;
+  gap: 6px;
   
   .amenity-chip {
-    background: #f0f0f0;
-    font-size: 0.8em;
-    padding: 2px 8px;
-    border-radius: 12px;
+    background: #f5f5f5;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 16px;
     color: #555;
+    border: 1px solid #eee;
   }
 }
 
 .price {
-  font-weight: 500;
+  font-weight: 600;
   color: var(--primary-color);
-  margin-top: auto;
+  font-size: 16px;
+  margin: auto 0 0;
+  display: flex;
+  align-items: center;
+  
+  &::before {
+    content: '';
+    flex-grow: 1;
+    height: 1px;
+    background: #eee;
+    margin-right: 12px;
+  }
 }
 
 mat-card-actions {
-  padding: 16px;
+  padding: 12px 16px 16px;
   
   button {
     width: 100%;
+    padding: 6px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
   }
 }

@@ -24,23 +24,33 @@
 
 
   <main class="hotels-main">
-    <div *ngIf="hotels$ | async as hotels; else loading">
-      <div class="results-info" *ngIf="hotels.length > 0">
-        <p>Found {{ hotels.length }} hotels matching your criteria</p>
+    <ng-container *ngIf="hotels$ | async as allHotels">
+      <div class="results-info" *ngIf="allHotels.length > 0">
+        <p>Found {{ allHotels.length }} hotels matching your criteria</p>
       </div>
 
-      <div class="hotels-grid" *ngIf="hotels.length > 0; else noResults">
-        <app-hotel-card *ngFor="let hotel of hotels" [hotel]="hotel"></app-hotel-card>
-      </div>
-
-      <ng-template #noResults>
-        <div class="no-results">
-          <mat-icon>search_off</mat-icon>
-          <h2>No matches found</h2>
-          <p>Try adjusting your filters or search terms</p>
+      <div *ngIf="pagedHotels$ | async as hotels; else loading">
+        <div class="hotels-grid" *ngIf="hotels.length > 0; else checkEmpty" [@staggerList]="hotels.length">
+          <app-hotel-card *ngFor="let hotel of hotels" [hotel]="hotel"></app-hotel-card>
         </div>
-      </ng-template>
-    </div>
+        
+        <ng-template #checkEmpty>
+           <div class="no-results" *ngIf="allHotels.length === 0">
+             <mat-icon>search_off</mat-icon>
+             <h2>No matches found</h2>
+             <p>Try adjusting your filters or search terms</p>
+           </div>
+        </ng-template>
+
+        <mat-paginator [length]="totalHotels"
+                       [pageSize]="pageSize"
+                       [pageSizeOptions]="pageSizeOptions"
+                       (page)="onPageChange($event)"
+                       aria-label="Select page"
+                       *ngIf="allHotels.length > 0">
+        </mat-paginator>
+      </div>
+    </ng-container>
 
     <ng-template #loading>
       <div class="hotels-grid">

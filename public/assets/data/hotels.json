@@ -5,7 +5,7 @@
     "location": "Old Airport Road, Bangalore",
     "priceRange": "Luxury",
     "rating": 4.9,
-    "reviews": 1240,
+    "reviews": 1375,
     "amenities": [
       { "name": "Spa", "icon": "spa" },
       { "name": "Outdoor Pool", "icon": "pool" },
@@ -13,75 +13,52 @@
       { "name": "Valet Parking", "icon": "local_parking" },
       { "name": "Free WiFi", "icon": "wifi" }
     ],
-    "description": "Inspired by the Royal Palace of Mysore, this hotel features copper domes and lush gardens. Experience the grandeur of Indian royalty with modern luxury.",
-    "imageUrl": "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80",
+    "description": "A palace-style luxury hotel inspired by South Indian royal architecture, offering landscaped gardens, tranquil water features, and exceptional hospitality.",
+    "imageUrl": "https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=1200&q=80",
     "policies": [
       "Check-in: 2:00 PM",
       "Check-out: 12:00 PM",
       "No pets allowed",
-      "Valid ID required for all guests"
+      "Valid ID mandatory"
     ],
     "reviewsList": [
       {
         "userName": "Rahul Sharma",
         "rating": 5,
-        "comment": "An absolute masterpiece of architecture and hospitality. The food was divine.",
-        "date": "2023-12-15"
-      },
-      {
-        "userName": "Anita Desai",
-        "rating": 4.8,
-        "comment": "Wonderful stay, though the spa was fully booked during my visit. Plan ahead!",
-        "date": "2023-11-20"
+        "comment": "Truly feels like a palace. The hospitality is unmatched.",
+        "date": "2023-12-18"
       }
     ],
     "attractions": [
-      { "name": "Cubbon Park", "distance": "5.2 km", "type": "Park" },
-      { "name": "Indiranagar", "distance": "2.1 km", "type": "Shopping & Dining" },
-      { "name": "HAL Heritage Centre", "distance": "3.5 km", "type": "Museum" }
+      { "name": "Indiranagar", "distance": "2.0 km", "type": "Dining" },
+      { "name": "Cubbon Park", "distance": "5.2 km", "type": "Park" }
     ]
   },
   {
     "id": 2,
-    "name": "ITC Gardenia, a Luxury Collection Hotel",
+    "name": "ITC Gardenia",
     "location": "Residency Road, Bangalore",
     "priceRange": "Luxury",
     "rating": 4.8,
-    "reviews": 980,
+    "reviews": 1040,
     "amenities": [
-      { "name": "Sustainable", "icon": "eco" },
+      { "name": "Sustainable Design", "icon": "eco" },
       { "name": "Rooftop Pool", "icon": "pool" },
-      { "name": "Award-winning Dining", "icon": "restaurant_menu" },
-      { "name": "Helipad", "icon": "flight" },
+      { "name": "Fine Dining", "icon": "restaurant_menu" },
       { "name": "Fitness Center", "icon": "fitness_center" }
     ],
-    "description": "Located in the heart of the city, ITC Gardenia is a tribute to the Garden City of Bangalore. It is built with sustainability as a core principle.",
-    "imageUrl": "https://images.unsplash.com/photo-1551882547-ff43c63e1c2a?auto=format&fit=crop&w=800&q=80",
-    "policies": [
-      "Check-in: 3:00 PM",
-      "Check-out: 12:00 PM",
-      "Green building policies apply",
-      "Non-smoking rooms available"
-    ],
+    "description": "A premium luxury hotel built around sustainability, celebrating Bangalore’s identity as the Garden City.",
+    "imageUrl": "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=1200&q=80",
+    "policies": ["Check-in: 3:00 PM", "Check-out: 12:00 PM", "Non-smoking rooms available"],
     "reviewsList": [
       {
-        "userName": "Siddharth Malhotra",
-        "rating": 5,
-        "comment": "Love the green initiative. The rooftop pool is one of the best in the city.",
-        "date": "2023-10-05"
-      },
-      {
-        "userName": "Priya V.",
-        "rating": 4.5,
-        "comment": "Top notch service. The Japanese restaurant is a must-try.",
-        "date": "2023-09-28"
+        "userName": "Priya Verma",
+        "rating": 4.6,
+        "comment": "Excellent service and great central location.",
+        "date": "2023-09-30"
       }
     ],
-    "attractions": [
-      { "name": "UB City", "distance": "0.5 km", "type": "Shopping" },
-      { "name": "Cubbon Park", "distance": "0.8 km", "type": "Park" },
-      { "name": "M. Chinnaswamy Stadium", "distance": "1.2 km", "type": "Sports" }
-    ]
+    "attractions": [{ "name": "UB City", "distance": "0.6 km", "type": "Shopping" }]
   },
   {
     "id": 3,
@@ -89,112 +66,172 @@
     "location": "Residency Road, Bangalore",
     "priceRange": "Luxury",
     "rating": 4.7,
-    "reviews": 850,
+    "reviews": 910,
     "amenities": [
       { "name": "Rooftop Bar", "icon": "local_bar" },
-      { "name": "Wellness Center", "icon": "self_improvement" },
-      { "name": "Afternoon Tea", "icon": "coffee" },
-      { "name": "City View", "icon": "location_city" },
+      { "name": "Wellness Spa", "icon": "spa" },
       { "name": "Concierge", "icon": "room_service" }
     ],
-    "description": "Elegant luxury hotel in the central business district featuring contemporary Indian art and world-class service.",
-    "imageUrl": "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=800&q=80",
-    "policies": [
-      "Check-in: 2:00 PM",
-      "Check-out: 12:00 PM",
-      "Cancellation policy applies",
-      "Valet parking available"
-    ],
+    "description": "A contemporary luxury hotel combining modern design with curated Indian art and world-class service.",
+    "imageUrl": "https://images.unsplash.com/photo-1551882547-ff43c63e1c2a?auto=format&fit=crop&w=1200&q=80",
+    "policies": ["Check-in: 2:00 PM", "Check-out: 12:00 PM"],
     "reviewsList": [
       {
         "userName": "Vikram Singh",
         "rating": 4.7,
-        "comment": "Sophisticated atmosphere. The art collection throughout the hotel is impressive.",
-        "date": "2023-11-12"
+        "comment": "Elegant rooms and an excellent rooftop bar.",
+        "date": "2023-11-15"
       }
     ],
-    "attractions": [
-      { "name": "Bangalore Palace", "distance": "4.5 km", "type": "History" },
-      { "name": "Commercial Street", "distance": "2.3 km", "type": "Shopping" },
-      { "name": "Lalbagh Botanical Garden", "distance": "3.8 km", "type": "Nature" }
-    ]
+    "attractions": [{ "name": "Commercial Street", "distance": "2.2 km", "type": "Shopping" }]
   },
   {
     "id": 4,
-    "name": "Bloom Hub | Koramangala",
-    "location": "Koramangala, Bangalore",
-    "priceRange": "Mid-Range",
-    "rating": 4.3,
-    "reviews": 450,
+    "name": "Taj West End",
+    "location": "Race Course Road, Bangalore",
+    "priceRange": "Luxury",
+    "rating": 4.8,
+    "reviews": 890,
     "amenities": [
-      { "name": "WiFi", "icon": "wifi" },
-      { "name": "Cafe", "icon": "local_cafe" },
-      { "name": "Workstation", "icon": "work" },
-      { "name": "Eco-friendly", "icon": "eco" },
-      { "name": "Laundry", "icon": "local_laundry_service" }
+      { "name": "Heritage Gardens", "icon": "park" },
+      { "name": "Spa", "icon": "spa" },
+      { "name": "Outdoor Pool", "icon": "pool" }
     ],
-    "description": "Vibrant and modern hub for the digital nomad in the heart of Koramangala. Perfect for business and leisure travelers.",
-    "imageUrl": "https://images.unsplash.com/photo-1544124499-58912cbddaad?auto=format&fit=crop&w=800&q=80",
-    "policies": [
-      "Check-in: 12:00 PM",
-      "Check-out: 11:00 AM",
-      "Pets allowed on request",
-      "Breakfast included"
-    ],
+    "description": "A heritage luxury property set amidst 20 acres of landscaped gardens, offering colonial charm and serenity.",
+    "imageUrl": "https://images.unsplash.com/photo-1576678927484-cc907957088c?auto=format&fit=crop&w=1200&q=80",
+    "policies": ["Check-in: 2:00 PM", "Check-out: 12:00 PM"],
     "reviewsList": [
       {
-        "userName": "Deepak K.",
-        "rating": 4.0,
-        "comment": "Great for business trips. High-speed wifi and very clean rooms.",
-        "date": "2023-12-01"
-      },
-      {
-        "userName": "Sneha",
-        "rating": 4.5,
-        "comment": "Loved the bright yellow theme! Very energetic vibe.",
-        "date": "2023-12-10"
+        "userName": "Neha Kapoor",
+        "rating": 4.8,
+        "comment": "Feels like a resort in the middle of the city.",
+        "date": "2023-10-22"
       }
     ],
-    "attractions": [
-      { "name": "Forum Mall", "distance": "0.4 km", "type": "Shopping" },
-      { "name": "St. John's Auditorium", "distance": "1.1 km", "type": "Events" },
-      { "name": "Wipro Park", "distance": "0.7 km", "type": "Park" }
-    ]
+    "attractions": [{ "name": "ISKCON Temple", "distance": "2.8 km", "type": "Religious" }]
   },
   {
     "id": 5,
+    "name": "JW Marriott Bengaluru",
+    "location": "Vittal Mallya Road, Bangalore",
+    "priceRange": "Luxury",
+    "rating": 4.7,
+    "reviews": 760,
+    "amenities": [
+      { "name": "Infinity Pool", "icon": "pool" },
+      { "name": "Spa", "icon": "spa" },
+      { "name": "Fine Dining", "icon": "restaurant" }
+    ],
+    "description": "A modern luxury hotel overlooking Cubbon Park, popular with business travelers and event guests.",
+    "imageUrl": "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=80",
+    "policies": ["Check-in: 3:00 PM", "Check-out: 12:00 PM"],
+    "reviewsList": [
+      {
+        "userName": "Rohit Mehta",
+        "rating": 4.6,
+        "comment": "Great location and top-notch breakfast spread.",
+        "date": "2023-09-10"
+      }
+    ],
+    "attractions": [{ "name": "Cubbon Park", "distance": "0.4 km", "type": "Park" }]
+  },
+  {
+    "id": 6,
+    "name": "Bloom Hub | Koramangala",
+    "location": "Koramangala, Bangalore",
+    "priceRange": "Mid-Range",
+    "rating": 4.4,
+    "reviews": 510,
+    "amenities": [
+      { "name": "High-Speed WiFi", "icon": "wifi" },
+      { "name": "Co-working Space", "icon": "work" },
+      { "name": "Cafe", "icon": "local_cafe" }
+    ],
+    "description": "A vibrant, modern hotel designed for startups, freelancers, and digital nomads.",
+    "imageUrl": "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1200&q=80",
+    "policies": ["Check-in: 12:00 PM", "Check-out: 11:00 AM"],
+    "reviewsList": [
+      {
+        "userName": "Sneha Rao",
+        "rating": 4.6,
+        "comment": "Loved the interiors and work-friendly setup.",
+        "date": "2023-12-11"
+      }
+    ],
+    "attractions": [{ "name": "Forum Mall", "distance": "0.5 km", "type": "Shopping" }]
+  },
+  {
+    "id": 7,
+    "name": "Lemon Tree Premier",
+    "location": "Ulsoor Lake, Bangalore",
+    "priceRange": "Mid-Range",
+    "rating": 4.3,
+    "reviews": 690,
+    "amenities": [
+      { "name": "Fitness Center", "icon": "fitness_center" },
+      { "name": "Business Lounge", "icon": "business" },
+      { "name": "Restaurant", "icon": "restaurant" }
+    ],
+    "description": "A reliable business hotel offering comfort, convenience, and value near the city center.",
+    "imageUrl": "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1200&q=80",
+    "policies": ["Check-in: 2:00 PM", "Check-out: 12:00 PM"],
+    "reviewsList": [
+      {
+        "userName": "Amit Joshi",
+        "rating": 4.2,
+        "comment": "Comfortable rooms and good service for business travel.",
+        "date": "2023-08-21"
+      }
+    ],
+    "attractions": [{ "name": "Ulsoor Lake", "distance": "0.6 km", "type": "Nature" }]
+  },
+  {
+    "id": 8,
     "name": "Gokulam Grand Hotel & Spa",
     "location": "Mathikere, Bangalore",
     "priceRange": "Mid-Range",
     "rating": 4.5,
-    "reviews": 620,
+    "reviews": 680,
     "amenities": [
       { "name": "Spa", "icon": "spa" },
       { "name": "Gym", "icon": "fitness_center" },
-      { "name": "Multi-cuisine", "icon": "restaurant" },
-      { "name": "Free Parking", "icon": "local_parking" },
       { "name": "Bar", "icon": "liquor" }
     ],
-    "description": "Offers classic Indian hospitality with modern amenities near the airport road. A great choice for transit travelers.",
-    "imageUrl": "https://images.unsplash.com/photo-1582719478250-c89cae4df85b?auto=format&fit=crop&w=800&q=80",
-    "policies": [
-      "Check-in: 1:00 PM",
-      "Check-out: 11:00 AM",
-      "Airport shuttle available",
-      "Smart casual dress code for dining"
-    ],
+    "description": "A comfortable hotel known for conferences, wellness facilities, and convenient access to the airport road.",
+    "imageUrl": "https://images.unsplash.com/photo-1544124499-58912cbddaad?auto=format&fit=crop&w=1200&q=80",
+    "policies": ["Check-in: 1:00 PM", "Check-out: 11:00 AM"],
     "reviewsList": [
       {
-        "userName": "Arjun P.",
+        "userName": "Arjun Patel",
         "rating": 4.5,
-        "comment": "Conveniently located. The buffet spread is quite extensive.",
-        "date": "2023-08-15"
+        "comment": "Good food and well-maintained rooms.",
+        "date": "2023-08-18"
       }
     ],
-    "attractions": [
-      { "name": "IISc Bangalore", "distance": "1.5 km", "type": "Education" },
-      { "name": "ISKON Temple", "distance": "3.2 km", "type": "Religion" },
-      { "name": "Sankey Tank", "distance": "2.8 km", "type": "Nature" }
-    ]
+    "attractions": [{ "name": "IISc Bangalore", "distance": "1.6 km", "type": "Education" }]
+  },
+  {
+    "id": 9,
+    "name": "Treebo Trend Park View",
+    "location": "Jayanagar, Bangalore",
+    "priceRange": "Budget",
+    "rating": 4.1,
+    "reviews": 340,
+    "amenities": [
+      { "name": "Free WiFi", "icon": "wifi" },
+      { "name": "Breakfast", "icon": "free_breakfast" }
+    ],
+    "description": "A clean and affordable hotel option for short stays and city exploration.",
+    "imageUrl": "https://images.unsplash.com/photo-1501117716987-c8e1ecb2101a?auto=format&fit=crop&w=1200&q=80",
+    "policies": ["Check-in: 12:00 PM", "Check-out: 11:00 AM"],
+    "reviewsList": [
+      {
+        "userName": "Karthik",
+        "rating": 4.0,
+        "comment": "Good value for money and neat rooms.",
+        "date": "2023-07-12"
+      }
+    ],
+    "attractions": [{ "name": "Lalbagh", "distance": "1.4 km", "type": "Park" }]
   }
 ]

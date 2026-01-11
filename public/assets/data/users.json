@@ -1,4 +1,73 @@
 [
-  { "id": 1, "username": "user", "password": "password", "email": "user@example.com", "isAdmin": false },
-  { "id": 2, "username": "admin", "password": "admin", "email": "admin@example.com", "isAdmin": true }
+  {
+    "id": 1,
+    "username": "user",
+    "password": "password",
+    "email": "user@example.com",
+    "isAdmin": false
+  },
+  {
+    "id": 2,
+    "username": "admin",
+    "password": "admin",
+    "email": "admin@example.com",
+    "isAdmin": true
+  },
+
+  {
+    "id": 3,
+    "username": "rahul_sharma",
+    "password": "rahul123",
+    "email": "rahul.sharma@gmail.com",
+    "isAdmin": false
+  },
+  {
+    "id": 4,
+    "username": "priya_verma",
+    "password": "priya123",
+    "email": "priya.verma@gmail.com",
+    "isAdmin": false
+  },
+  {
+    "id": 5,
+    "username": "arjun_patel",
+    "password": "arjun123",
+    "email": "arjun.patel@gmail.com",
+    "isAdmin": false
+  },
+  {
+    "id": 6,
+    "username": "sneha_iyer",
+    "password": "sneha123",
+    "email": "sneha.iyer@gmail.com",
+    "isAdmin": false
+  },
+  {
+    "id": 7,
+    "username": "vikram_singh",
+    "password": "vikram123",
+    "email": "vikram.singh@gmail.com",
+    "isAdmin": false
+  },
+  {
+    "id": 8,
+    "username": "neha_kapoor",
+    "password": "neha123",
+    "email": "neha.kapoor@gmail.com",
+    "isAdmin": false
+  },
+  {
+    "id": 9,
+    "username": "amit_joshi",
+    "password": "amit123",
+    "email": "amit.joshi@gmail.com",
+    "isAdmin": false
+  },
+  {
+    "id": 10,
+    "username": "karthik_r",
+    "password": "karthik123",
+    "email": "karthik.r@gmail.com",
+    "isAdmin": false
+  }
 ]

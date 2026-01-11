@@ -3,10 +3,126 @@
     "id": 501,
     "userId": 1,
     "hotelId": 1,
-    "roomId": 103,
+    "roomId": 102,
     "checkIn": "2026-02-01",
     "checkOut": "2026-02-05",
     "guests": 2,
     "status": "confirmed"
+  },
+  {
+    "id": 502,
+    "userId": 1,
+    "hotelId": 3,
+    "roomId": 301,
+    "checkIn": "2026-03-10",
+    "checkOut": "2026-03-12",
+    "guests": 1,
+    "status": "confirmed"
+  },
+
+  {
+    "id": 503,
+    "userId": 2,
+    "hotelId": 2,
+    "roomId": 203,
+    "checkIn": "2026-02-10",
+    "checkOut": "2026-02-14",
+    "guests": 3,
+    "status": "confirmed"
+  },
+  {
+    "id": 504,
+    "userId": 2,
+    "hotelId": 5,
+    "roomId": 501,
+    "checkIn": "2026-01-22",
+    "checkOut": "2026-01-24",
+    "guests": 2,
+    "status": "completed"
+  },
+
+  {
+    "id": 505,
+    "userId": 3,
+    "hotelId": 4,
+    "roomId": 402,
+    "checkIn": "2026-01-28",
+    "checkOut": "2026-01-30",
+    "guests": 2,
+    "status": "cancelled"
+  },
+  {
+    "id": 506,
+    "userId": 3,
+    "hotelId": 6,
+    "roomId": 601,
+    "checkIn": "2026-02-18",
+    "checkOut": "2026-02-20",
+    "guests": 1,
+    "status": "completed"
+  },
+
+  {
+    "id": 507,
+    "userId": 4,
+    "hotelId": 7,
+    "roomId": 702,
+    "checkIn": "2026-02-20",
+    "checkOut": "2026-02-22",
+    "guests": 2,
+    "status": "confirmed"
+  },
+
+  {
+    "id": 508,
+    "userId": 5,
+    "hotelId": 8,
+    "roomId": 802,
+    "checkIn": "2026-03-01",
+    "checkOut": "2026-03-03",
+    "guests": 2,
+    "status": "confirmed"
+  },
+  {
+    "id": 509,
+    "userId": 5,
+    "hotelId": 1,
+    "roomId": 101,
+    "checkIn": "2026-04-05",
+    "checkOut": "2026-04-08",
+    "guests": 2,
+    "status": "confirmed"
+  },
+
+  {
+    "id": 510,
+    "userId": 6,
+    "hotelId": 9,
+    "roomId": 901,
+    "checkIn": "2026-01-18",
+    "checkOut": "2026-01-19",
+    "guests": 1,
+    "status": "completed"
+  },
+
+  {
+    "id": 511,
+    "userId": 7,
+    "hotelId": 3,
+    "roomId": 303,
+    "checkIn": "2026-03-15",
+    "checkOut": "2026-03-18",
+    "guests": 2,
+    "status": "confirmed"
+  },
+  {
+    "id": 512,
+    "userId": 7,
+    "hotelId": 2,
+    "roomId": 201,
+    "checkIn": "2026-01-12",
+    "checkOut": "2026-01-14",
+    "guests": 1,
+    "status": "completed"
   }
 ]
