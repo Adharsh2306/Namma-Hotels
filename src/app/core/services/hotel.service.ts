@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable, BehaviorSubject, of, tap, map } from 'rxjs';
+import { Observable, BehaviorSubject, of, tap, map, delay } from 'rxjs';
 import { Hotel, Review } from '../../models/hotel.model';
 import { Room } from '../../models/room.model';
 
@@ -31,11 +31,12 @@ export class HotelService {
   }
 
   getHotels(): Observable<Hotel[]> {
-    return this.hotels$;
+    return this.hotels$.pipe(delay(1500));
   }
 
   getHotelById(id: number): Observable<Hotel | undefined> {
     return this.hotels$.pipe(
+      delay(1500),
       map(hotels => hotels.find(h => h.id === id))
     );
   }

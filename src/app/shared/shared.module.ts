@@ -32,6 +32,7 @@ import { FullyBookedDirective } from './directives/fully-booked.directive';
 import { DiscountedRoomDirective } from './directives/discounted-room.directive';
 import { BookingConfirmDialogComponent } from './components/booking-confirm-dialog/booking-confirm-dialog.component';
 import { HotelCardComponent } from './components/hotel-card/hotel-card.component';
+import { SkeletonLoaderComponent } from './components/skeleton-loader/skeleton-loader.component';
 
 const MATERIAL_MODULES = [
   MatButtonModule,
@@ -65,7 +66,8 @@ const MATERIAL_MODULES = [
     FullyBookedDirective,
     DiscountedRoomDirective,
     BookingConfirmDialogComponent,
-    HotelCardComponent
+    HotelCardComponent,
+    SkeletonLoaderComponent
   ],
   imports: [CommonModule, RouterModule, FormsModule, ReactiveFormsModule, ...MATERIAL_MODULES],
   exports: [
@@ -80,6 +82,7 @@ const MATERIAL_MODULES = [
     FullyBookedDirective,
     DiscountedRoomDirective,
     HotelCardComponent,
+    SkeletonLoaderComponent,
     ...MATERIAL_MODULES,
   ],
 })

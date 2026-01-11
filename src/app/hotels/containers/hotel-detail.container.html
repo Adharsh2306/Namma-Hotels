@@ -96,8 +96,21 @@
 </div>
 
 <ng-template #loading>
-  <div class="loading-container">
-    <mat-spinner></mat-spinner>
-    <p>Loading details...</p>
+  <div class="hotel-detail-container">
+    <app-skeleton-loader height="400px" borderRadius="0"></app-skeleton-loader>
+    <div class="content-body" style="margin-top: -60px; position: relative; z-index: 2;">
+      <div class="main-info">
+        <mat-card>
+          <mat-card-content>
+            <app-skeleton-loader width="40%" height="32px" style="margin-bottom: 24px;"></app-skeleton-loader>
+            <app-skeleton-loader width="100%" height="100px" style="margin-bottom: 32px;"></app-skeleton-loader>
+            <app-skeleton-loader width="30%" height="24px" style="margin-bottom: 16px;"></app-skeleton-loader>
+            <div style="display: flex; gap: 16px;">
+              <app-skeleton-loader *ngFor="let i of [1,2,3,4]" width="80px" height="80px"></app-skeleton-loader>
+            </div>
+          </mat-card-content>
+        </mat-card>
+      </div>
+    </div>
   </div>
 </ng-template>
