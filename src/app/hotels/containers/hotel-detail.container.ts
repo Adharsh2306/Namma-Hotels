@@ -1,7 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { Observable, switchMap } from 'rxjs';
+import { Observable, switchMap, map, shareReplay } from 'rxjs';
 import { Hotel } from '../../models/hotel.model';
+import { Room } from '../../models/room.model';
 import { HotelService } from '../../core/services/hotel.service';
 
 @Component({
@@ -12,6 +13,7 @@ import { HotelService } from '../../core/services/hotel.service';
 })
 export class HotelDetailContainerComponent implements OnInit {
   hotel$!: Observable<Hotel | undefined>;
+  priceRange$!: Observable<string>;
 
   constructor(
     private route: ActivatedRoute,
@@ -19,10 +21,25 @@ export class HotelDetailContainerComponent implements OnInit {
   ) {}
 
   ngOnInit() {
-    this.hotel$ = this.route.paramMap.pipe(
-      switchMap(params => {
-        const id = Number(params.get('id'));
-        return this.hotelService.getHotelById(id);
+    const hotelId$ = this.route.paramMap.pipe(
+      map(params => Number(params.get('id')))
+    );
+
+    this.hotel$ = hotelId$.pipe(
+      switchMap(id => this.hotelService.getHotelById(id)),
+      shareReplay(1)
+    );
+
+    this.priceRange$ = hotelId$.pipe(
+      switchMap(id => this.hotelService.getRoomsByHotelId(id)),
+      map(rooms => {
+        if (!rooms || rooms.length === 0) return 'N/A';
+        const prices = rooms.map(r => r.price);
+        const min = Math.min(...prices);
+        const max = Math.max(...prices);
+        
+        if (min === max) return `$${min}`;
+        return `$${min} - $${max}`;
       })
     );
   }
