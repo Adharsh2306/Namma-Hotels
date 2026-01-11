@@ -7,7 +7,7 @@ import { PromotionService, Promotion } from '../../../core/services/promotion.se
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { MatDialog } from '@angular/material/dialog';
 import { BookingConfirmDialogComponent } from '../../../shared/components/booking-confirm-dialog/booking-confirm-dialog.component';
-import { Observable, of } from 'rxjs';
+import { Observable, of, combineLatest, switchMap } from 'rxjs';
 import { Hotel } from '../../../models/hotel.model';
 import { Room } from '../../../models/room.model';
 
@@ -22,13 +22,12 @@ export class BookingFormComponent implements OnInit {
   hotels$: Observable<Hotel[]>;
   availableRooms$: Observable<Room[]> = of([]);
   
-  preselectedHotelId: number | null = null;
-  preselectedRoomId: number | null = null;
-
-  // Promo Code
+  // Price calculation
+  basePrice = 0;
+  nights = 0;
+  totalPrice = 0;
   promoCode = '';
   appliedPromotion: Promotion | null = null;
-  selectedRoomPrice = 0;
 
   constructor(
     private fb: FormBuilder,
@@ -52,40 +51,48 @@ export class BookingFormComponent implements OnInit {
       guests: [1, [Validators.required, Validators.min(1)]]
     }, { validators: this.dateRangeValidator });
 
+    // Room update logic
     this.bookingForm.get('hotelId')?.valueChanges.subscribe(hotelId => {
        if (hotelId) {
          this.availableRooms$ = this.hotelService.getRoomsByHotelId(hotelId);
-         if (this.bookingForm.get('roomId')?.value && this.preselectedHotelId !== hotelId) {
-             this.bookingForm.patchValue({ roomId: '' });
-         }
-       } else {
-         this.availableRooms$ = of([]);
+         this.bookingForm.patchValue({ roomId: '' });
        }
     });
 
-    // Track room price
     this.bookingForm.get('roomId')?.valueChanges.subscribe(roomId => {
         if(roomId) {
             this.hotelService.getAllRooms().subscribe(rooms => {
                 const room = rooms.find(r => r.id === roomId);
-                if(room) this.selectedRoomPrice = room.price;
+                if(room) {
+                  this.basePrice = room.price;
+                  this.calculateTotal();
+                }
             });
         }
+    });
+
+    // Date update logic
+    combineLatest([
+      this.bookingForm.get('checkIn')!.valueChanges,
+      this.bookingForm.get('checkOut')!.valueChanges
+    ]).subscribe(([start, end]) => {
+      if (start && end) {
+        const diff = new Date(end).getTime() - new Date(start).getTime();
+        this.nights = Math.ceil(diff / (1000 * 60 * 60 * 24));
+        this.calculateTotal();
+      }
     });
   }
 
   ngOnInit() {
     this.route.queryParams.subscribe(params => {
-      this.preselectedHotelId = Number(params['hotelId']) || null;
-      this.preselectedRoomId = Number(params['roomId']) || null;
-
-      if (this.preselectedHotelId) {
-        this.bookingForm.patchValue({ hotelId: this.preselectedHotelId });
+      if (params['hotelId']) {
+        this.bookingForm.patchValue({ hotelId: Number(params['hotelId']) });
       }
-      
-      if (this.preselectedRoomId) {
-         this.availableRooms$ = this.hotelService.getRoomsByHotelId(this.preselectedHotelId!);
-         this.bookingForm.patchValue({ roomId: this.preselectedRoomId });
+      if (params['roomId']) {
+         setTimeout(() => {
+           this.bookingForm.patchValue({ roomId: Number(params['roomId']) });
+         }, 500);
       }
     });
   }
@@ -93,7 +100,16 @@ export class BookingFormComponent implements OnInit {
   dateRangeValidator(group: FormGroup) {
     const start = group.get('checkIn')?.value;
     const end = group.get('checkOut')?.value;
-    return start && end && start < end ? null : { dateRangeInvalid: true };
+    return start && end && new Date(start) < new Date(end) ? null : { dateRangeInvalid: true };
+  }
+
+  calculateTotal() {
+    const subtotal = this.basePrice * (this.nights > 0 ? this.nights : 1);
+    if (this.appliedPromotion) {
+      this.totalPrice = subtotal * (1 - this.appliedPromotion.discountPercentage / 100);
+    } else {
+      this.totalPrice = subtotal;
+    }
   }
 
   applyPromo() {
@@ -101,22 +117,14 @@ export class BookingFormComponent implements OnInit {
       this.promotionService.validatePromoCode(this.promoCode).subscribe(promo => {
           if (promo) {
               this.appliedPromotion = promo;
+              this.calculateTotal();
               this.snackBar.open(`Applied code ${promo.code}: ${promo.discountPercentage}% Off`, 'Close', { duration: 3000 });
           } else {
               this.snackBar.open('Invalid Promo Code', 'Close', { duration: 3000 });
               this.appliedPromotion = null;
+              this.calculateTotal();
           }
       });
-  }
-
-  get totalPrice(): number {
-      if (!this.selectedRoomPrice) return 0;
-      // Simple logic: 1 night calculation for demo, typically date diff * price
-      const basePrice = this.selectedRoomPrice;
-      if (this.appliedPromotion) {
-          return basePrice - (basePrice * (this.appliedPromotion.discountPercentage / 100));
-      }
-      return basePrice;
   }
 
   onSubmit() {
@@ -140,7 +148,7 @@ export class BookingFormComponent implements OnInit {
   processBooking() {
     const bookingData = {
       ...this.bookingForm.value,
-      userId: 1, // Mock user ID
+      userId: 1, 
       status: 'confirmed',
       totalPrice: this.totalPrice
     };

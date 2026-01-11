@@ -1,134 +1,141 @@
 <div class="booking-page">
   <div class="booking-header">
     <h1>Complete Your Reservation</h1>
-    <p>Fill in your details to confirm your booking</p>
+    <p>Follow the steps to confirm your stay</p>
   </div>
 
   <div class="content-wrapper">
     <mat-card class="booking-card">
       <mat-card-content>
-        <form [formGroup]="bookingForm" (ngSubmit)="onSubmit()">
-          
-          <!-- Hotel & Room Selection -->
-          <div class="form-section">
-            <h3><mat-icon>apartment</mat-icon> Select Hotel & Room</h3>
-            <div class="form-row">
-              <mat-form-field appearance="outline" class="full-width">
-                <mat-label>Select Hotel</mat-label>
-                <mat-select formControlName="hotelId">
-                  <mat-option *ngFor="let hotel of hotels$ | async" [value]="hotel.id">
-                    {{ hotel.name }}
-                  </mat-option>
-                </mat-select>
-                <mat-error *ngIf="bookingForm.get('hotelId')?.hasError('required')">Hotel is required</mat-error>
-              </mat-form-field>
-            </div>
-            <div class="form-row">
-              <mat-form-field appearance="outline" class="full-width">
-                <mat-label>Select Room</mat-label>
-                <mat-select formControlName="roomId">
-                   <mat-option *ngFor="let room of availableRooms$ | async" [value]="room.id">
-                     {{ room.type | titlecase }} - {{ room.price | currency:'INR' }}
-                   </mat-option>
-                </mat-select>
-                <mat-error *ngIf="bookingForm.get('roomId')?.hasError('required')">Room is required</mat-error>
-              </mat-form-field>
-            </div>
-          </div>
+        <mat-stepper #stepper linear>
+          <!-- Step 1: Selection -->
+          <mat-step [stepControl]="bookingForm" label="Hotel & Room">
+            <form [formGroup]="bookingForm">
+              <div class="form-section">
+                <div class="form-row">
+                  <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Select Hotel</mat-label>
+                    <mat-select formControlName="hotelId">
+                      <mat-option *ngFor="let hotel of hotels$ | async" [value]="hotel.id">
+                        {{ hotel.name }}
+                      </mat-option>
+                    </mat-select>
+                  </mat-form-field>
+                </div>
+                <div class="form-row">
+                  <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Select Room</mat-label>
+                    <mat-select formControlName="roomId">
+                       <mat-option *ngFor="let room of availableRooms$ | async" [value]="room.id">
+                         {{ room.type | titlecase }} - {{ room.price | currency:'INR' }}
+                       </mat-option>
+                    </mat-select>
+                  </mat-form-field>
+                </div>
+                <div class="stepper-actions">
+                  <button mat-raised-button color="primary" matStepperNext [disabled]="!bookingForm.get('hotelId')?.valid || !bookingForm.get('roomId')?.valid">Next</button>
+                </div>
+              </div>
+            </form>
+          </mat-step>
 
-          <mat-divider class="divider"></mat-divider>
+          <!-- Step 2: Stay Details -->
+          <mat-step [stepControl]="bookingForm" label="Stay Details">
+            <form [formGroup]="bookingForm">
+              <div class="form-section">
+                <div class="dates-row">
+                  <mat-form-field appearance="outline">
+                    <mat-label>Check-in</mat-label>
+                    <input matInput [matDatepicker]="checkInPicker" formControlName="checkIn" />
+                    <mat-datepicker-toggle matSuffix [for]="checkInPicker"></mat-datepicker-toggle>
+                    <mat-datepicker #checkInPicker></mat-datepicker>
+                  </mat-form-field>
+                  <mat-form-field appearance="outline">
+                    <mat-label>Check-out</mat-label>
+                    <input matInput [matDatepicker]="checkOutPicker" formControlName="checkOut" />
+                    <mat-datepicker-toggle matSuffix [for]="checkOutPicker"></mat-datepicker-toggle>
+                    <mat-datepicker #checkOutPicker></mat-datepicker>
+                  </mat-form-field>
+                </div>
+                <div class="form-row">
+                  <mat-form-field appearance="outline" class="guests-field">
+                    <mat-label>Guests</mat-label>
+                    <input matInput type="number" formControlName="guests" min="1" max="10" />
+                  </mat-form-field>
+                </div>
+                <div class="stepper-actions">
+                  <button mat-button matStepperPrevious>Back</button>
+                  <button mat-raised-button color="primary" matStepperNext [disabled]="!bookingForm.get('checkIn')?.valid || !bookingForm.get('checkOut')?.valid">Next</button>
+                </div>
+              </div>
+            </form>
+          </mat-step>
 
-          <!-- Guest Info -->
-          <div class="form-section">
-            <h3><mat-icon>person</mat-icon> Guest Information</h3>
-            <div class="form-row">
-              <mat-form-field appearance="outline" class="full-width">
-                <mat-label>Full Name</mat-label>
-                <input matInput formControlName="name" placeholder="Enter your full name" />
-                <mat-icon matPrefix>badge</mat-icon>
-                <mat-error *ngIf="bookingForm.get('name')?.hasError('required')">Name is required</mat-error>
-              </mat-form-field>
-            </div>
-            <div class="form-row">
-              <mat-form-field appearance="outline" class="full-width">
-                <mat-label>Email Address</mat-label>
-                <input matInput formControlName="email" type="email" placeholder="your@email.com" />
-                <mat-icon matPrefix>email</mat-icon>
-                <mat-error *ngIf="bookingForm.get('email')?.hasError('email')">Invalid email</mat-error>
-              </mat-form-field>
-            </div>
-          </div>
-
-          <!-- Stay Details -->
-          <div class="form-section">
-            <h3><mat-icon>event</mat-icon> Stay Details</h3>
-            <div class="dates-row">
-              <mat-form-field appearance="outline">
-                <mat-label>Check-in</mat-label>
-                <input matInput [matDatepicker]="checkInPicker" formControlName="checkIn" />
-                <mat-datepicker-toggle matSuffix [for]="checkInPicker"></mat-datepicker-toggle>
-                <mat-datepicker #checkInPicker></mat-datepicker>
-              </mat-form-field>
-              <mat-icon class="arrow-icon">arrow_forward</mat-icon>
-              <mat-form-field appearance="outline">
-                <mat-label>Check-out</mat-label>
-                <input matInput [matDatepicker]="checkOutPicker" formControlName="checkOut" />
-                <mat-datepicker-toggle matSuffix [for]="checkOutPicker"></mat-datepicker-toggle>
-                <mat-datepicker #checkOutPicker></mat-datepicker>
-              </mat-form-field>
-            </div>
-            <div *ngIf="bookingForm.hasError('dateRangeInvalid') && bookingForm.touched" class="error-banner">
-              <mat-icon>error</mat-icon> Check-out must be after Check-in
-            </div>
-            <div class="form-row">
-              <mat-form-field appearance="outline" class="guests-field">
-                <mat-label>Guests</mat-label>
-                <input matInput type="number" formControlName="guests" min="1" max="10" />
-                <mat-icon matPrefix>group</mat-icon>
-              </mat-form-field>
-            </div>
-          </div>
-
-          <div class="form-actions">
-            <button mat-button type="button" routerLink="/hotels" class="cancel-btn">Back</button>
-            <button mat-raised-button color="primary" type="submit" [disabled]="bookingForm.invalid" class="submit-btn">
-              Confirm Booking
-            </button>
-          </div>
-        </form>
+          <!-- Step 3: Guest Info -->
+          <mat-step [stepControl]="bookingForm" label="Guest Info">
+            <form [formGroup]="bookingForm">
+              <div class="form-section">
+                <div class="form-row">
+                  <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Full Name</mat-label>
+                    <input matInput formControlName="name" placeholder="Enter your full name" />
+                  </mat-form-field>
+                </div>
+                <div class="form-row">
+                  <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Email Address</mat-label>
+                    <input matInput formControlName="email" type="email" placeholder="your@email.com" />
+                  </mat-form-field>
+                </div>
+                <div class="stepper-actions">
+                  <button mat-button matStepperPrevious>Back</button>
+                  <button mat-raised-button color="primary" (click)="onSubmit()" [disabled]="bookingForm.invalid">Confirm Booking</button>
+                </div>
+              </div>
+            </form>
+          </mat-step>
+        </mat-stepper>
       </mat-card-content>
     </mat-card>
 
-    <!-- Price Summary & Promo Side -->
-    <mat-card class="price-summary-card">
-      <mat-card-header>
-        <mat-card-title>Payment Summary</mat-card-title>
-      </mat-card-header>
-      <mat-card-content>
-        <div class="price-row">
-          <span>Room Price</span>
-          <span>{{ selectedRoomPrice | currency:'INR' }}</span>
-        </div>
-        <div class="price-row discount" *ngIf="appliedPromotion">
-          <span>Discount ({{ appliedPromotion.code }})</span>
-          <span>-{{ appliedPromotion.discountPercentage }}%</span>
-        </div>
-        <mat-divider></mat-divider>
-        <div class="price-row total">
-          <span>Total</span>
-          <span>{{ totalPrice | currency:'INR' }}</span>
-        </div>
+    <div class="sidebar">
+      <mat-card class="price-summary-card">
+        <mat-card-header>
+          <mat-card-title>Payment Summary</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="summary-details">
+             <p *ngIf="nights > 0" class="nights-info">{{ nights }} Nights Stay</p>
+             <div class="price-row">
+               <span>Base Price</span>
+               <span>{{ basePrice | currency:'INR' }}</span>
+             </div>
+             <div class="price-row" *ngIf="nights > 1">
+               <span>Subtotal</span>
+               <span>{{ (basePrice * nights) | currency:'INR' }}</span>
+             </div>
+             <div class="price-row discount" *ngIf="appliedPromotion">
+               <span>Promo ({{ appliedPromotion.code }})</span>
+               <span>-{{ appliedPromotion.discountPercentage }}%</span>
+             </div>
+             <mat-divider></mat-divider>
+             <div class="price-row total">
+               <span>Grand Total</span>
+               <span>{{ totalPrice | currency:'INR' }}</span>
+             </div>
+          </div>
 
-        <div class="promo-section">
-          <mat-form-field appearance="outline" class="full-width">
-            <mat-label>Promo Code</mat-label>
-            <input matInput [(ngModel)]="promoCode" placeholder="e.g. SUMMER20">
-            <button mat-icon-button matSuffix (click)="applyPromo()">
-              <mat-icon>check</mat-icon>
-            </button>
-          </mat-form-field>
-        </div>
-      </mat-card-content>
-    </mat-card>
+          <div class="promo-section">
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Promo Code</mat-label>
+              <input matInput [(ngModel)]="promoCode" placeholder="e.g. SUMMER20">
+              <button mat-icon-button matSuffix (click)="applyPromo()">
+                <mat-icon>check</mat-icon>
+              </button>
+            </mat-form-field>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
   </div>
 </div>
