@@ -1,21 +1,76 @@
 <div class="room-list">
-  <div *ngIf="rooms$ | async as rooms">
-    <mat-card *ngFor="let room of rooms" class="room-card" [class.discounted]="room.isDiscounted">
-      <mat-card-header>
-        <mat-card-title>{{ room.type | titlecase }} Room</mat-card-title>
-        <mat-card-subtitle>{{ room.price | currency }}</mat-card-subtitle>
-      </mat-card-header>
-      <mat-card-content>
-        <p *ngIf="room.isAvailable; else booked">Available</p>
-        <ng-template #booked><p class="error">Fully Booked</p></ng-template>
+  <div *ngIf="rooms$ | async as rooms; else loading">
+    <div *ngIf="rooms.length > 0; else noRooms" class="rooms-grid">
+      <mat-card *ngFor="let room of rooms" class="room-card" [class.discounted]="room.isDiscounted" [class.unavailable]="!room.isAvailable">
+        <div class="room-header">
+          <div class="room-type">
+            <mat-icon>{{ room.type === 'suite' ? 'bedroom_parent' : room.type === 'deluxe' ? 'king_bed' : 'single_bed' }}</mat-icon>
+            <h3>{{ room.type | titlecase }} Room</h3>
+          </div>
+          <div class="room-price">
+            <span class="currency">$</span>
+            <span class="amount">{{ room.price }}</span>
+            <span class="period">/night</span>
+          </div>
+        </div>
         
-        <p *ngIf="room.isDiscounted" [appDiscountedRoom]="true">Special Discount Applied!</p>
-      </mat-card-content>
-      <mat-card-actions>
-        <button mat-raised-button color="primary" [disabled]="!room.isAvailable" routerLink="/book" [queryParams]="{ hotelId: room.hotelId, roomId: room.id }">Book Now</button>
-      </mat-card-actions>
-    </mat-card>
+        <mat-card-content>
+          <div class="room-features">
+            <div class="feature">
+              <mat-icon>people</mat-icon>
+              <span>Up to {{ room.type === 'suite' ? 4 : room.type === 'deluxe' ? 3 : 2 }} guests</span>
+            </div>
+            <div class="feature">
+              <mat-icon>square_foot</mat-icon>
+              <span>{{ room.type === 'suite' ? '50' : room.type === 'deluxe' ? '35' : '25' }} m²</span>
+            </div>
+          </div>
+          
+          <div class="room-status">
+            <div *ngIf="room.isAvailable; else booked" class="status-badge available">
+              <mat-icon>check_circle</mat-icon>
+              <span>Available</span>
+            </div>
+            <ng-template #booked>
+              <div class="status-badge unavailable" [appFullyBooked]="true">
+                <mat-icon>cancel</mat-icon>
+                <span>Fully Booked</span>
+              </div>
+            </ng-template>
+          </div>
+          
+          <div *ngIf="room.isDiscounted" class="discount-banner" [appDiscountedRoom]="true">
+            <mat-icon>local_offer</mat-icon>
+            <span>Special Discount Applied!</span>
+          </div>
+        </mat-card-content>
+        
+        <mat-card-actions>
+          <button mat-raised-button color="primary" 
+                  [disabled]="!room.isAvailable" 
+                  routerLink="/book" 
+                  [queryParams]="{ hotelId: room.hotelId, roomId: room.id }"
+                  class="book-btn">
+            <mat-icon>{{ room.isAvailable ? 'book_online' : 'block' }}</mat-icon>
+            {{ room.isAvailable ? 'Book Now' : 'Not Available' }}
+          </button>
+        </mat-card-actions>
+      </mat-card>
+    </div>
     
-    <p *ngIf="rooms.length === 0">No rooms of this type available.</p>
+    <ng-template #noRooms>
+      <div class="empty-state">
+        <mat-icon>meeting_room</mat-icon>
+        <h3>No Rooms Available</h3>
+        <p>No rooms of this type are currently available. Please try another room type.</p>
+      </div>
+    </ng-template>
   </div>
+  
+  <ng-template #loading>
+    <div class="loading-container">
+      <mat-spinner diameter="40"></mat-spinner>
+      <p>Loading rooms...</p>
+    </div>
+  </ng-template>
 </div>

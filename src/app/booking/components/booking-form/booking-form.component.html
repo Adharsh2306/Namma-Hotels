@@ -1,47 +1,90 @@
-<mat-card class="booking-card">
-  <mat-card-header>
-    <mat-card-title>Book Your Stay</mat-card-title>
-  </mat-card-header>
-  <mat-card-content>
-    <form [formGroup]="bookingForm" (ngSubmit)="onSubmit()">
-      <mat-form-field appearance="fill" class="full-width">
-        <mat-label>Full Name</mat-label>
-        <input matInput formControlName="name">
-        <mat-error *ngIf="bookingForm.get('name')?.hasError('required')">Name is required</mat-error>
-      </mat-form-field>
+<div class="booking-page">
+  <div class="booking-header">
+    <h1>Complete Your Reservation</h1>
+    <p>Fill in your details to confirm your booking</p>
+  </div>
+  
+  <mat-card class="booking-card">
+    <mat-card-content>
+      <form [formGroup]="bookingForm" (ngSubmit)="onSubmit()">
+        <div class="form-section">
+          <h3>
+            <mat-icon>person</mat-icon>
+            Guest Information
+          </h3>
+          
+          <div class="form-row">
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Full Name</mat-label>
+              <input matInput formControlName="name" placeholder="Enter your full name">
+              <mat-icon matPrefix>badge</mat-icon>
+              <mat-error *ngIf="bookingForm.get('name')?.hasError('required')">Name is required</mat-error>
+            </mat-form-field>
+          </div>
 
-      <mat-form-field appearance="fill" class="full-width">
-        <mat-label>Email</mat-label>
-        <input matInput formControlName="email" type="email">
-        <mat-error *ngIf="bookingForm.get('email')?.hasError('email')">Invalid email</mat-error>
-      </mat-form-field>
+          <div class="form-row">
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Email Address</mat-label>
+              <input matInput formControlName="email" type="email" placeholder="your@email.com">
+              <mat-icon matPrefix>email</mat-icon>
+              <mat-error *ngIf="bookingForm.get('email')?.hasError('email')">Please enter a valid email</mat-error>
+              <mat-error *ngIf="bookingForm.get('email')?.hasError('required')">Email is required</mat-error>
+            </mat-form-field>
+          </div>
+        </div>
 
-      <div class="dates">
-        <mat-form-field appearance="fill">
-          <mat-label>Check-in Date</mat-label>
-          <input matInput [matDatepicker]="checkInPicker" formControlName="checkIn">
-          <mat-datepicker-toggle matSuffix [for]="checkInPicker"></mat-datepicker-toggle>
-          <mat-datepicker #checkInPicker></mat-datepicker>
-        </mat-form-field>
+        <div class="form-section">
+          <h3>
+            <mat-icon>event</mat-icon>
+            Stay Details
+          </h3>
+          
+          <div class="dates-row">
+            <mat-form-field appearance="outline">
+              <mat-label>Check-in Date</mat-label>
+              <input matInput [matDatepicker]="checkInPicker" formControlName="checkIn" placeholder="Select date">
+              <mat-datepicker-toggle matSuffix [for]="checkInPicker"></mat-datepicker-toggle>
+              <mat-datepicker #checkInPicker></mat-datepicker>
+              <mat-error>Check-in date is required</mat-error>
+            </mat-form-field>
 
-        <mat-form-field appearance="fill">
-          <mat-label>Check-out Date</mat-label>
-          <input matInput [matDatepicker]="checkOutPicker" formControlName="checkOut">
-          <mat-datepicker-toggle matSuffix [for]="checkOutPicker"></mat-datepicker-toggle>
-          <mat-datepicker #checkOutPicker></mat-datepicker>
-        </mat-form-field>
-      </div>
-      
-      <div *ngIf="bookingForm.hasError('dateRangeInvalid') && bookingForm.touched" class="error">
-        Check-out date must be after Check-in date.
-      </div>
+            <mat-icon class="arrow-icon">arrow_forward</mat-icon>
 
-      <mat-form-field appearance="fill" class="full-width">
-        <mat-label>Guests</mat-label>
-        <input matInput type="number" formControlName="guests" min="1">
-      </mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label>Check-out Date</mat-label>
+              <input matInput [matDatepicker]="checkOutPicker" formControlName="checkOut" placeholder="Select date">
+              <mat-datepicker-toggle matSuffix [for]="checkOutPicker"></mat-datepicker-toggle>
+              <mat-datepicker #checkOutPicker></mat-datepicker>
+              <mat-error>Check-out date is required</mat-error>
+            </mat-form-field>
+          </div>
+          
+          <div *ngIf="bookingForm.hasError('dateRangeInvalid') && bookingForm.touched" class="error-banner">
+            <mat-icon>error</mat-icon>
+            <span>Check-out date must be after Check-in date</span>
+          </div>
 
-      <button mat-raised-button color="primary" type="submit" [disabled]="bookingForm.invalid">Confirm Booking</button>
-    </form>
-  </mat-card-content>
-</mat-card>
+          <div class="form-row">
+            <mat-form-field appearance="outline" class="guests-field">
+              <mat-label>Number of Guests</mat-label>
+              <input matInput type="number" formControlName="guests" min="1" max="10">
+              <mat-icon matPrefix>group</mat-icon>
+              <mat-error>At least 1 guest required</mat-error>
+            </mat-form-field>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button mat-button type="button" routerLink="/hotels" class="cancel-btn">
+            <mat-icon>arrow_back</mat-icon>
+            Back to Hotels
+          </button>
+          <button mat-raised-button color="primary" type="submit" [disabled]="bookingForm.invalid" class="submit-btn">
+            <mat-icon>check_circle</mat-icon>
+            Confirm Booking
+          </button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

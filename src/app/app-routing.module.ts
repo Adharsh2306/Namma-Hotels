@@ -40,6 +40,10 @@ const routes: Routes = [
     component: BookingFormComponent,
   },
   {
+    path: "login",
+    redirectTo: "dashboard/login"
+  },
+  {
     path: "dashboard",
     component: UserDashboardContainerComponent,
   },

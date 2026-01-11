@@ -2,7 +2,15 @@
   <span>Hotel Manager</span>
   <span class="spacer"></span>
   <button mat-button routerLink="/hotels" routerLinkActive="active-link">Hotels</button>
-  <button mat-button routerLink="/book" routerLinkActive="active-link">Book Now</button>
-  <button mat-button routerLink="/dashboard" routerLinkActive="active-link">Dashboard</button>
-  <button mat-button routerLink="/admin" routerLinkActive="active-link">Admin</button>
+  
+  <ng-container *ngIf="currentUser$ | async as user; else loginButton">
+    <button mat-button routerLink="/book" routerLinkActive="active-link">Book Now</button>
+    <button mat-button routerLink="/dashboard" routerLinkActive="active-link">Dashboard</button>
+    <button *ngIf="user.isAdmin" mat-button routerLink="/admin" routerLinkActive="active-link">Admin</button>
+    <button mat-button (click)="logout()">Logout</button>
+  </ng-container>
+
+  <ng-template #loginButton>
+    <button mat-button routerLink="/login" routerLinkActive="active-link">Login</button>
+  </ng-template>
 </mat-toolbar>

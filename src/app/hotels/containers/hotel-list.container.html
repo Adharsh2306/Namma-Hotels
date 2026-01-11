@@ -1,6 +1,37 @@
 <div class="hotel-list-container">
-  <h2>Our Hotels</h2>
-  <div class="grid">
-    <app-hotel-card *ngFor="let hotel of hotels$ | async" [hotel]="hotel"></app-hotel-card>
+  <div class="page-hero">
+    <div class="hero-content">
+      <h1>Discover Your Perfect Stay</h1>
+      <p>Browse our collection of premium hotels and find your ideal getaway</p>
+    </div>
+  </div>
+  
+  <div class="content-wrapper">
+    <div class="section-header">
+      <h2>Featured Hotels</h2>
+      <p>Handpicked accommodations for an unforgettable experience</p>
+    </div>
+    
+    <div class="grid" *ngIf="hotels$ | async as hotels; else loading">
+      <app-hotel-card 
+        *ngFor="let hotel of hotels; let i = index" 
+        [hotel]="hotel"
+        class="fade-in"
+        [style.animation-delay]="(i * 0.1) + 's'">
+      </app-hotel-card>
+      
+      <div *ngIf="hotels.length === 0" class="empty-state">
+        <mat-icon>hotel</mat-icon>
+        <h3>No Hotels Available</h3>
+        <p>Check back soon for new listings!</p>
+      </div>
+    </div>
+    
+    <ng-template #loading>
+      <div class="loading-container">
+        <mat-spinner diameter="48"></mat-spinner>
+        <p>Loading hotels...</p>
+      </div>
+    </ng-template>
   </div>
 </div>

@@ -3,10 +3,12 @@ import { CommonModule } from '@angular/common';
 import { UserRoutingModule } from './user-routing.module';
 import { SharedModule } from '../shared/shared.module';
 import { UserDashboardContainerComponent } from './containers/user-dashboard.container';
+import { LoginComponent } from './components/login/login.component';
 
 @NgModule({
   declarations: [
-    UserDashboardContainerComponent
+    UserDashboardContainerComponent,
+    LoginComponent
   ],
   imports: [
     CommonModule,

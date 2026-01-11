@@ -1,23 +1,72 @@
-<div *ngIf="hotel$ | async as hotel" class="hotel-detail">
-  <img [src]="hotel.imageUrl" [alt]="hotel.name" class="cover-image">
-  <h1>{{ hotel.name }}</h1>
-  <p>{{ hotel.location }}</p>
-  <p>{{ hotel.description }}</p>
-  
-  <div class="amenities">
-    <span *ngFor="let amenity of hotel.amenities" class="badge">{{ amenity }}</span>
+<div *ngIf="hotel$ | async as hotel; else loading" class="hotel-detail">
+  <div class="hero-section">
+    <img [src]="hotel.imageUrl" [alt]="hotel.name" class="cover-image">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <button mat-icon-button class="back-btn" routerLink="/hotels">
+        <mat-icon>arrow_back</mat-icon>
+      </button>
+      <div class="hotel-title">
+        <h1>{{ hotel.name }}</h1>
+        <div class="hotel-meta">
+          <span class="location">
+            <mat-icon>location_on</mat-icon>
+            {{ hotel.location }}
+          </span>
+          <span class="rating">
+            <mat-icon>star</mat-icon>
+            {{ hotel.rating }} / 5
+          </span>
+        </div>
+      </div>
+    </div>
   </div>
+  
+  <div class="content-section">
+    <div class="description-card">
+      <h2>About This Hotel</h2>
+      <p>{{ hotel.description }}</p>
+      
+      <h3>Amenities</h3>
+      <div class="amenities">
+        <span *ngFor="let amenity of hotel.amenities" class="amenity-badge">
+          <mat-icon>check_circle</mat-icon>
+          {{ amenity }}
+        </span>
+      </div>
+    </div>
 
-  <mat-divider></mat-divider>
-  
-  <h3>Rooms</h3>
-  <nav mat-tab-nav-bar [tabPanel]="tabPanel">
-    <a mat-tab-link routerLink="rooms/standard" routerLinkActive="active">Standard</a>
-    <a mat-tab-link routerLink="rooms/deluxe" routerLinkActive="active">Deluxe</a>
-    <a mat-tab-link routerLink="rooms/suite" routerLinkActive="active">Suite</a>
-  </nav>
-  
-  <mat-tab-nav-panel #tabPanel>
-    <router-outlet></router-outlet>
-  </mat-tab-nav-panel>
+    <mat-divider></mat-divider>
+    
+    <div class="rooms-section">
+      <h2>Available Rooms</h2>
+      <p class="section-subtitle">Select a room type to view availability and pricing</p>
+      
+      <nav mat-tab-nav-bar [tabPanel]="tabPanel" class="room-tabs">
+        <a mat-tab-link routerLink="rooms/standard" routerLinkActive #rla1="routerLinkActive" [active]="rla1.isActive">
+          <mat-icon>single_bed</mat-icon>
+          Standard
+        </a>
+        <a mat-tab-link routerLink="rooms/deluxe" routerLinkActive #rla2="routerLinkActive" [active]="rla2.isActive">
+          <mat-icon>king_bed</mat-icon>
+          Deluxe
+        </a>
+        <a mat-tab-link routerLink="rooms/suite" routerLinkActive #rla3="routerLinkActive" [active]="rla3.isActive">
+          <mat-icon>bedroom_parent</mat-icon>
+          Suite
+        </a>
+      </nav>
+      
+      <mat-tab-nav-panel #tabPanel class="room-panel">
+        <router-outlet></router-outlet>
+      </mat-tab-nav-panel>
+    </div>
+  </div>
 </div>
+
+<ng-template #loading>
+  <div class="loading-container">
+    <mat-spinner diameter="48"></mat-spinner>
+    <p>Loading hotel details...</p>
+  </div>
+</ng-template>

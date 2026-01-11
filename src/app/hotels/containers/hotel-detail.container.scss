@@ -1,18 +1,223 @@
+.hotel-detail {
+  margin: -24px -24px 0 -24px;
+}
+
+.hero-section {
+  position: relative;
+  height: 400px;
+  overflow: hidden;
+}
+
 .cover-image {
   width: 100%;
-  height: 300px;
+  height: 100%;
   object-fit: cover;
-  margin-bottom: 20px;
 }
-.badge {
-  background: #eee;
-  padding: 5px 10px;
-  border-radius: 4px;
-  margin-right: 5px;
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.7) 100%);
 }
-.hotel-detail {
-  padding: 20px;
+
+.hero-content {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 24px;
+  color: white;
 }
+
+.back-btn {
+  background: rgba(255, 255, 255, 0.2) !important;
+  backdrop-filter: blur(4px);
+  color: white !important;
+  
+  &:hover {
+    background: rgba(255, 255, 255, 0.3) !important;
+  }
+}
+
+.hotel-title {
+  h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: white;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+  }
+}
+
+.hotel-meta {
+  display: flex;
+  gap: 24px;
+  
+  span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 1.1rem;
+    
+    mat-icon {
+      font-size: 20px;
+      width: 20px;
+      height: 20px;
+    }
+  }
+  
+  .rating mat-icon {
+    color: #ffc107;
+  }
+}
+
+.content-section {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 24px;
+}
+
+.description-card {
+  background: white;
+  border-radius: 16px;
+  padding: 32px;
+  margin-bottom: 32px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  
+  h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #212121;
+    margin-bottom: 16px;
+  }
+  
+  p {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: #616161;
+    margin-bottom: 24px;
+  }
+  
+  h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #424242;
+    margin-bottom: 16px;
+  }
+}
+
 .amenities {
-  margin-bottom: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.amenity-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #e3f2fd;
+  color: #1565c0;
+  padding: 8px 16px;
+  border-radius: 24px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  
+  mat-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+    color: #4caf50;
+  }
+}
+
+mat-divider {
+  margin: 32px 0 !important;
+}
+
+.rooms-section {
+  h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #212121;
+    margin-bottom: 8px;
+  }
+  
+  .section-subtitle {
+    color: #757575;
+    margin-bottom: 24px;
+  }
+}
+
+.room-tabs {
+  margin-bottom: 24px;
+  border-radius: 12px;
+  overflow: hidden;
+  
+  a {
+    mat-icon {
+      margin-right: 8px;
+      font-size: 20px;
+      width: 20px;
+      height: 20px;
+    }
+  }
+}
+
+.room-panel {
+  background: white;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+}
+
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  
+  p {
+    margin-top: 16px;
+    color: #757575;
+  }
+}
+
+@media (max-width: 768px) {
+  .hotel-detail {
+    margin: -16px -16px 0 -16px;
+  }
+  
+  .hero-section {
+    height: 300px;
+  }
+  
+  .hotel-title h1 {
+    font-size: 1.75rem;
+  }
+  
+  .hotel-meta {
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .content-section {
+    padding: 24px 16px;
+  }
+  
+  .description-card {
+    padding: 20px;
+  }
+  
+  .room-tabs a mat-icon {
+    display: none;
+  }
 }

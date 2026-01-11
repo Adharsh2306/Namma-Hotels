@@ -1,14 +1,31 @@
-<mat-card class="hotel-card">
-  <img mat-card-image [src]="hotel.imageUrl" [alt]="hotel.name">
-  <mat-card-header>
-    <mat-card-title>{{ hotel.name }}</mat-card-title>
-    <mat-card-subtitle>{{ hotel.location }}</mat-card-subtitle>
-  </mat-card-header>
+<mat-card class="hotel-card card-hover">
+  <div class="image-container">
+    <img [src]="hotel.imageUrl" [alt]="hotel.name" class="hotel-image">
+    <div class="rating-badge">
+      <mat-icon>star</mat-icon>
+      <span>{{ hotel.rating }}</span>
+    </div>
+  </div>
+  
   <mat-card-content>
-    <p>Rating: {{ hotel.rating }} / 5</p>
-    <p>Price: {{ hotel.priceRange }}</p>
+    <h3 class="hotel-name">{{ hotel.name }}</h3>
+    <div class="hotel-location">
+      <mat-icon>location_on</mat-icon>
+      <span>{{ hotel.location }}</span>
+    </div>
+    
+    <div class="hotel-info">
+      <div class="price-range">
+        <span class="label">Starting from</span>
+        <span class="price">{{ hotel.priceRange }}</span>
+      </div>
+    </div>
   </mat-card-content>
+  
   <mat-card-actions>
-    <button mat-button color="primary" [routerLink]="['/hotels/hotel', hotel.id]">VIEW DETAILS</button>
+    <button mat-raised-button color="primary" [routerLink]="['/hotels/hotel', hotel.id]" class="view-btn">
+      <mat-icon>visibility</mat-icon>
+      View Details
+    </button>
   </mat-card-actions>
 </mat-card>
