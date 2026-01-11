@@ -1,9 +1,9 @@
 import { Component, OnInit } from '@angular/core';
-import { Observable, combineLatest, BehaviorSubject } from 'rxjs';
-import { map } from 'rxjs/operators';
-import { Hotel } from '../../models/hotel.model';
 import { HotelService } from '../../core/services/hotel.service';
+import { Hotel } from '../../models/hotel.model';
+import { Observable, combineLatest, map, startWith } from 'rxjs';
 import { FilterState } from '../components/hotel-filter/hotel-filter.component';
+import { FormControl } from '@angular/forms';
 
 @Component({
   selector: 'app-hotel-list-container',
@@ -13,43 +13,75 @@ import { FilterState } from '../components/hotel-filter/hotel-filter.component';
 })
 export class HotelListContainerComponent implements OnInit {
   hotels$!: Observable<Hotel[]>;
-  private filterSubject = new BehaviorSubject<FilterState>({
+  searchControl = new FormControl('');
+  sortControl = new FormControl('rating-desc');
+  
+  private filterState: FilterState = {
     minPrice: 0,
     maxPrice: 50000,
     minRating: 0,
     amenities: []
-  });
+  };
 
   constructor(private hotelService: HotelService) {}
 
   ngOnInit() {
-    this.hotels$ = combineLatest([
-      this.hotelService.getHotels(),
-      this.filterSubject.asObservable()
-    ]).pipe(
-      map(([hotels, filter]) => {
-        return hotels.filter(hotel => {
-          // Price Logic (Mocking price from priceRange string for demo)
-          let price = 0;
-          if (hotel.priceRange === 'Luxury') price = 20000;
-          else if (hotel.priceRange === 'Mid-Range') price = 8000;
-          else price = 3000;
+    const hotelsSource$ = this.hotelService.getHotels();
+    const search$ = this.searchControl.valueChanges.pipe(startWith(''));
+    const sort$ = this.sortControl.valueChanges.pipe(startWith('rating-desc'));
 
-          const matchesPrice = price >= filter.minPrice && price <= filter.maxPrice;
-          const matchesRating = hotel.rating >= filter.minRating;
+    this.hotels$ = combineLatest([hotelsSource$, search$, sort$]).pipe(
+      map(([hotels, searchTerm, sortBy]) => {
+        let filtered = hotels.filter(hotel => {
+          const matchesSearch = !searchTerm || 
+            hotel.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+            hotel.location.toLowerCase().includes(searchTerm.toLowerCase());
           
-          const matchesAmenities = filter.amenities.length === 0 || 
-            filter.amenities.every(reqAmenity => 
-              hotel.amenities.some(hAmenity => hAmenity.name.includes(reqAmenity))
-            );
+          const matchesPrice = hotel.reviewsList?.[0]?.rating >= 0; // Just placeholder for real price logic if priceRange was numeric
+          // For now, filtering based on current filterState which is updated via onFilterChange
+          const matchesFilter = this.applyFilters(hotel);
 
-          return matchesPrice && matchesRating && matchesAmenities;
+          return matchesSearch && matchesFilter;
         });
+
+        // Sorting
+        return this.applySorting(filtered, sortBy || 'rating-desc');
       })
     );
   }
 
   onFilterChange(filter: FilterState) {
-    this.filterSubject.next(filter);
+    this.filterState = filter;
+    // Trigger refresh
+    this.searchControl.setValue(this.searchControl.value);
+  }
+
+  private applyFilters(hotel: Hotel): boolean {
+    const matchesRating = hotel.rating >= this.filterState.minRating;
+    const matchesAmenities = this.filterState.amenities.every(amenity => 
+      hotel.amenities.some(a => a.name === amenity)
+    );
+    // Note: priceRange in current JSON is "Luxury" or "Mid-Range". 
+    // For a real slider to work, we'd need numeric prices on Hotel model.
+    return matchesRating && matchesAmenities;
+  }
+
+  private applySorting(hotels: Hotel[], sortBy: string): Hotel[] {
+    const sorted = [...hotels];
+    switch (sortBy) {
+      case 'rating-desc':
+        return sorted.sort((a, b) => b.rating - a.rating);
+      case 'price-asc':
+        // Mapping "Luxury" to 5000 and "Mid-Range" to 2000 for demo sorting
+        return sorted.sort((a, b) => this.getPriceValue(a.priceRange) - this.getPriceValue(b.priceRange));
+      case 'price-desc':
+        return sorted.sort((a, b) => this.getPriceValue(b.priceRange) - this.getPriceValue(a.priceRange));
+      default:
+        return sorted;
+    }
+  }
+
+  private getPriceValue(range: string): number {
+    return range === 'Luxury' ? 5000 : 2000;
   }
 }

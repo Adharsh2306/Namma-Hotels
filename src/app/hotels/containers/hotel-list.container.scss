@@ -1,53 +1,108 @@
-.hotel-list-page {
-  display: flex;
-  gap: 20px;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 20px;
-}
-
-.sidebar {
-  width: 280px;
-  flex-shrink: 0;
-}
-
-.main-content {
-  flex-grow: 1;
-}
-
-.header {
-  margin-bottom: 20px;
-  h2 { margin: 0 0 5px 0; }
-  p { color: #666; margin: 0; }
-}
-
-.grid {
+.hotel-list-container {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 20px;
+  grid-template-columns: 300px 1fr;
+  grid-template-areas: 
+    "header header"
+    "sidebar main";
+  gap: 24px;
+  padding: 24px;
+}
+
+.list-header {
+  grid-area: header;
+  background: white;
+  padding: 16px 24px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+
+  .search-sort-bar {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+
+    .search-field {
+      flex: 1;
+    }
+
+    .sort-field {
+      width: 200px;
+    }
+
+    mat-form-field {
+      width: 100%;
+    }
+  }
+}
+
+.filters-sidebar {
+  grid-area: sidebar;
+  position: sticky;
+  top: 24px;
+  height: fit-content;
+}
+
+.hotels-main {
+  grid-area: main;
+}
+
+.results-info {
+  margin-bottom: 20px;
+  
+  p {
+    color: #666;
+    font-size: 1.1rem;
+  }
+}
+
+.hotels-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 24px;
 }
 
 .no-results {
-  grid-column: 1 / -1;
   text-align: center;
-  padding: 40px;
-  color: #666;
+  padding: 60px;
+  background: white;
+  border-radius: 8px;
   
   mat-icon {
-    font-size: 48px;
-    width: 48px;
-    height: 48px;
-    margin-bottom: 10px;
+    font-size: 64px;
+    width: 64px;
+    height: 64px;
     color: #ccc;
+    margin-bottom: 16px;
+  }
+
+  h2 {
+    color: #666;
+    margin-bottom: 8px;
+  }
+
+  p {
+    color: #999;
   }
 }
 
-@media (max-width: 768px) {
-  .hotel-list-page {
-    flex-direction: column;
+@media (max-width: 960px) {
+  .hotel-list-container {
+    grid-template-columns: 1fr;
+    grid-template-areas: 
+      "header"
+      "sidebar"
+      "main";
   }
-  
-  .sidebar {
-    width: 100%;
+
+  .filters-sidebar {
+    position: static;
+  }
+
+  .list-header .search-sort-bar {
+    flex-direction: column;
+    gap: 0;
+
+    .sort-field {
+      width: 100%;
+    }
   }
 }
