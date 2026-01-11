@@ -15,9 +15,11 @@
 }
 
 .hero-content h1 {
-  font-size: 3rem;
-  margin-bottom: 10px;
-  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+  font-size: var(--type-display-medium);
+  line-height: var(--line-height-tight);
+  margin-bottom: 16px;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.7);
+  font-weight: var(--weight-bold);
 }
 
 .badges {
@@ -34,10 +36,13 @@
   padding: 5px 12px;
   border-radius: 20px;
   backdrop-filter: blur(5px);
+  font-size: var(--type-body-medium);
+  font-weight: var(--weight-medium);
+  letter-spacing: 0.01em;
 }
 
 .content-body {
-  max-width: 1200px;
+  max-width: var(--max-width);
   margin: 0 auto;
   padding: 40px 20px;
   display: grid;
@@ -62,11 +67,14 @@
   display: flex;
   align-items: center;
   gap: 10px;
+  font-size: var(--type-body-medium);
+  color: var(--text-primary);
 }
 
 .rooms-section h3 {
-  font-size: 1.5rem;
+  font-size: var(--type-headline-small);
   margin-bottom: 20px;
+  color: var(--text-primary);
 }
 
 .sidebar {
@@ -88,7 +96,25 @@
 }
 
 .price-display {
-  font-size: 2rem;
-  color: #3f51b5;
-  font-weight: bold;
+  display: flex;
+  align-items: baseline;
+  color: var(--primary-color);
+  
+  .currency {
+    font-size: var(--type-headline-small);
+    font-weight: var(--weight-medium);
+    margin-right: 4px;
+  }
+
+  .amount {
+    font-size: var(--type-headline-large);
+    font-weight: var(--weight-bold);
+    line-height: 1;
+  }
+}
+
+.price-label {
+  font-size: var(--type-body-medium);
+  color: var(--text-secondary);
+  margin-top: 8px;
 }
