@@ -17,28 +17,84 @@ export interface Review {
 
 
 
-export interface Hotel {
+export interface Attraction {
 
-  id: number;
+
 
   name: string;
 
+
+
+  distance: string;
+
+
+
+  type: string;
+
+
+
+}
+
+
+
+
+
+
+
+export interface Hotel {
+
+
+
+  id: number;
+
+
+
+  name: string;
+
+
+
   location: string;
+
+
 
   priceRange: string;
 
+
+
   rating: number;
+
+
 
   amenities: Amenity[];
 
+
+
   description: string;
+
+
 
   imageUrl: string;
 
+
+
   policies: string[];
+
+
 
   reviews: number;
 
+
+
   reviewsList?: Review[];
 
+
+
+  attractions?: Attraction[];
+
+
+
 }
+
+
+
+

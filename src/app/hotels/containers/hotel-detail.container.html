@@ -77,8 +77,41 @@
 
     </div>
 
-    <div class="sidebar">
-      <mat-card class="policies-card">
+          <div class="sidebar">
+
+            <mat-card class="attractions-card">
+
+              <mat-card-header>
+
+                <mat-card-title>Nearby Attractions</mat-card-title>
+
+              </mat-card-header>
+
+              <mat-card-content>
+
+                <mat-list>
+
+                  <mat-list-item *ngFor="let attraction of hotel.attractions">
+
+                    <mat-icon matListItemIcon>location_on</mat-icon>
+
+                    <div matListItemTitle>{{ attraction.name }}</div>
+
+                    <div matListItemLine>{{ attraction.type }} • {{ attraction.distance }}</div>
+
+                  </mat-list-item>
+
+                </mat-list>
+
+              </mat-card-content>
+
+            </mat-card>
+
+    
+
+            <mat-card class="policies-card">
+
+    
         <mat-card-header>
           <mat-card-title>Hotel Policies</mat-card-title>
         </mat-card-header>

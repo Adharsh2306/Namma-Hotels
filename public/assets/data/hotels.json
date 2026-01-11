@@ -34,6 +34,11 @@
         "comment": "Wonderful stay, though the spa was fully booked during my visit. Plan ahead!",
         "date": "2023-11-20"
       }
+    ],
+    "attractions": [
+      { "name": "Cubbon Park", "distance": "5.2 km", "type": "Park" },
+      { "name": "Indiranagar", "distance": "2.1 km", "type": "Shopping & Dining" },
+      { "name": "HAL Heritage Centre", "distance": "3.5 km", "type": "Museum" }
     ]
   },
   {
@@ -71,6 +76,11 @@
         "comment": "Top notch service. The Japanese restaurant is a must-try.",
         "date": "2023-09-28"
       }
+    ],
+    "attractions": [
+      { "name": "UB City", "distance": "0.5 km", "type": "Shopping" },
+      { "name": "Cubbon Park", "distance": "0.8 km", "type": "Park" },
+      { "name": "M. Chinnaswamy Stadium", "distance": "1.2 km", "type": "Sports" }
     ]
   },
   {
@@ -102,6 +112,11 @@
         "comment": "Sophisticated atmosphere. The art collection throughout the hotel is impressive.",
         "date": "2023-11-12"
       }
+    ],
+    "attractions": [
+      { "name": "Bangalore Palace", "distance": "4.5 km", "type": "History" },
+      { "name": "Commercial Street", "distance": "2.3 km", "type": "Shopping" },
+      { "name": "Lalbagh Botanical Garden", "distance": "3.8 km", "type": "Nature" }
     ]
   },
   {
@@ -139,6 +154,11 @@
         "comment": "Loved the bright yellow theme! Very energetic vibe.",
         "date": "2023-12-10"
       }
+    ],
+    "attractions": [
+      { "name": "Forum Mall", "distance": "0.4 km", "type": "Shopping" },
+      { "name": "St. John's Auditorium", "distance": "1.1 km", "type": "Events" },
+      { "name": "Wipro Park", "distance": "0.7 km", "type": "Park" }
     ]
   },
   {
@@ -170,6 +190,11 @@
         "comment": "Conveniently located. The buffet spread is quite extensive.",
         "date": "2023-08-15"
       }
+    ],
+    "attractions": [
+      { "name": "IISc Bangalore", "distance": "1.5 km", "type": "Education" },
+      { "name": "ISKON Temple", "distance": "3.2 km", "type": "Religion" },
+      { "name": "Sankey Tank", "distance": "2.8 km", "type": "Nature" }
     ]
   }
 ]

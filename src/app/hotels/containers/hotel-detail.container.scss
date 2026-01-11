@@ -89,14 +89,17 @@
   }
 }
 
-.loading-container {
+.sidebar {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  height: 400px;
-  color: #666;
+  gap: 24px;
 }
+
+.attractions-card, .policies-card {
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  border-radius: 12px;
+}
+
 
 @media (max-width: 768px) {
   .content-body { grid-template-columns: 1fr; }
