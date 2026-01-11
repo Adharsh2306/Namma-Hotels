@@ -12,6 +12,9 @@ import { BookingFormComponent } from './components/booking-form/booking-form.com
     CommonModule,
     BookingRoutingModule,
     SharedModule
+  ],
+  exports: [
+    BookingFormComponent
   ]
 })
 export class BookingModule { }

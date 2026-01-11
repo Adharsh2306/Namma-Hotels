@@ -11,7 +11,7 @@ import { HotelService } from '../../core/services/hotel.service';
   standalone: false
 })
 export class HotelDetailContainerComponent implements OnInit {
-  hotel$: Observable<Hotel | undefined>;
+  hotel$!: Observable<Hotel | undefined>;
 
   constructor(
     private route: ActivatedRoute,

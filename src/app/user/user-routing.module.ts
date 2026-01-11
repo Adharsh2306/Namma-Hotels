@@ -1,10 +1,7 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-import { UserDashboardContainerComponent } from './containers/user-dashboard.container';
 
-const routes: Routes = [
-  { path: '', component: UserDashboardContainerComponent }
-];
+const routes: Routes = [];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],

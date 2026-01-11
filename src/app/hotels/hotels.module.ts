@@ -19,6 +19,11 @@ import { RoomListComponent } from './components/room-list/room-list.component';
     CommonModule,
     HotelsRoutingModule,
     SharedModule
+  ],
+  exports: [
+    HotelListContainerComponent,
+    HotelDetailContainerComponent,
+    RoomListComponent
   ]
 })
 export class HotelsModule { }

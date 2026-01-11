@@ -11,7 +11,7 @@ import { HotelService } from '../../../core/services/hotel.service';
   standalone: false
 })
 export class RoomListComponent implements OnInit {
-  rooms$: Observable<Room[]>;
+  rooms$!: Observable<Room[]>;
 
   constructor(
     private route: ActivatedRoute,

@@ -9,7 +9,7 @@
         <p *ngIf="room.isAvailable; else booked">Available</p>
         <ng-template #booked><p class="error">Fully Booked</p></ng-template>
         
-        <p *ngIf="room.isDiscounted" appDiscountedRoom="true">Special Discount Applied!</p>
+        <p *ngIf="room.isDiscounted" [appDiscountedRoom]="true">Special Discount Applied!</p>
       </mat-card-content>
       <mat-card-actions>
         <button mat-raised-button color="primary" [disabled]="!room.isAvailable" routerLink="/book" [queryParams]="{ hotelId: room.hotelId, roomId: room.id }">Book Now</button>

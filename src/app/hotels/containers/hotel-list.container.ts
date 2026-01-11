@@ -10,7 +10,7 @@ import { HotelService } from '../../core/services/hotel.service';
   standalone: false
 })
 export class HotelListContainerComponent implements OnInit {
-  hotels$: Observable<Hotel[]>;
+  hotels$!: Observable<Hotel[]>;
 
   constructor(private hotelService: HotelService) {}
 

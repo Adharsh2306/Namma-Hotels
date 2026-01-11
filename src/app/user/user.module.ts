@@ -12,6 +12,9 @@ import { UserDashboardContainerComponent } from './containers/user-dashboard.con
     CommonModule,
     UserRoutingModule,
     SharedModule
+  ],
+  exports: [
+    UserDashboardContainerComponent
   ]
 })
 export class UserModule { }

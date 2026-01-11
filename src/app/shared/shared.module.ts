@@ -16,6 +16,7 @@ import { MatTableModule } from '@angular/material/table';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatNativeDateModule } from '@angular/material/core';
+import { MatTabsModule } from '@angular/material/tabs';
 
 import { NavbarComponent } from './components/navbar/navbar.component';
 import { PriceFilterPipe } from './pipes/price-filter.pipe';
@@ -37,7 +38,8 @@ const MATERIAL_MODULES = [
   MatTableModule,
   MatToolbarModule,
   MatDatepickerModule,
-  MatNativeDateModule
+  MatNativeDateModule,
+  MatTabsModule
 ];
 
 @NgModule({

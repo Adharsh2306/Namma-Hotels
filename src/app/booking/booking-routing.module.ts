@@ -1,10 +1,7 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-import { BookingFormComponent } from './components/booking-form/booking-form.component';
 
-const routes: Routes = [
-  { path: '', component: BookingFormComponent }
-];
+const routes: Routes = [];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],

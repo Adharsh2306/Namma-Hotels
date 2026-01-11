@@ -8,6 +8,11 @@ import { AppComponent } from './app.component';
 import { SharedModule } from './shared/shared.module';
 import { httpInterceptor } from './core/interceptors/http.interceptor';
 
+import { HotelsModule } from './hotels/hotels.module';
+import { BookingModule } from './booking/booking.module';
+import { UserModule } from './user/user.module';
+import { AdminModule } from './admin/admin.module';
+
 @NgModule({
   declarations: [
     AppComponent
@@ -17,7 +22,11 @@ import { httpInterceptor } from './core/interceptors/http.interceptor';
     AppRoutingModule,
     BrowserAnimationsModule,
     HttpClientModule,
-    SharedModule
+    SharedModule,
+    HotelsModule,
+    BookingModule,
+    UserModule,
+    AdminModule
   ],
   providers: [
     provideHttpClient(withInterceptors([httpInterceptor]))

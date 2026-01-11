@@ -11,7 +11,7 @@ import { AuthService } from '../../core/services/auth.service';
   standalone: false
 })
 export class UserDashboardContainerComponent implements OnInit {
-  bookings$: Observable<Booking[]>;
+  bookings$!: Observable<Booking[]>;
 
   constructor(
     private bookingService: BookingService,
