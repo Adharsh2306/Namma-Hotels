@@ -1,9 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { Observable, switchMap, map, shareReplay } from 'rxjs';
-import { Hotel } from '../../models/hotel.model';
-import { Room } from '../../models/room.model';
+import { Observable, switchMap } from 'rxjs';
+import { Hotel, Review } from '../../models/hotel.model';
 import { HotelService } from '../../core/services/hotel.service';
+import { AuthService } from '../../core/services/auth.service';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   selector: 'app-hotel-detail-container',
@@ -13,34 +14,47 @@ import { HotelService } from '../../core/services/hotel.service';
 })
 export class HotelDetailContainerComponent implements OnInit {
   hotel$!: Observable<Hotel | undefined>;
-  priceRange$!: Observable<string>;
+  newReviewRating = 5;
+  newReviewComment = '';
+  showReviewForm = false;
 
   constructor(
     private route: ActivatedRoute,
-    private hotelService: HotelService
+    private hotelService: HotelService,
+    public authService: AuthService,
+    private snackBar: MatSnackBar
   ) {}
 
   ngOnInit() {
-    const hotelId$ = this.route.paramMap.pipe(
-      map(params => Number(params.get('id')))
-    );
-
-    this.hotel$ = hotelId$.pipe(
-      switchMap(id => this.hotelService.getHotelById(id)),
-      shareReplay(1)
-    );
-
-    this.priceRange$ = hotelId$.pipe(
-      switchMap(id => this.hotelService.getRoomsByHotelId(id)),
-      map(rooms => {
-        if (!rooms || rooms.length === 0) return 'N/A';
-        const prices = rooms.map(r => r.price);
-        const min = Math.min(...prices);
-        const max = Math.max(...prices);
-        
-        if (min === max) return `$${min}`;
-        return `$${min} - $${max}`;
+    this.hotel$ = this.route.paramMap.pipe(
+      switchMap(params => {
+        const id = Number(params.get('id'));
+        return this.hotelService.getHotelById(id);
       })
     );
+  }
+
+  submitReview(hotelId: number) {
+    if (!this.newReviewComment.trim()) return;
+
+    this.authService.currentUser$.subscribe(user => {
+      if (user) {
+        const review: Review = {
+          userName: user.username,
+          rating: this.newReviewRating,
+          comment: this.newReviewComment,
+          date: new Date().toISOString().split('T')[0]
+        };
+
+        this.hotelService.addReview(hotelId, review).subscribe(() => {
+          this.snackBar.open('Review Posted!', 'Close', { duration: 3000 });
+          this.newReviewComment = '';
+          this.newReviewRating = 5;
+          this.showReviewForm = false;
+        });
+      } else {
+        this.snackBar.open('Please login to review', 'Close', { duration: 3000 });
+      }
+    });
   }
 }

@@ -3,13 +3,13 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { BookingService } from '../../../core/services/booking.service';
 import { HotelService } from '../../../core/services/hotel.service';
+import { PromotionService, Promotion } from '../../../core/services/promotion.service';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { MatDialog } from '@angular/material/dialog';
 import { BookingConfirmDialogComponent } from '../../../shared/components/booking-confirm-dialog/booking-confirm-dialog.component';
 import { Observable, of } from 'rxjs';
 import { Hotel } from '../../../models/hotel.model';
 import { Room } from '../../../models/room.model';
-import { map, switchMap } from 'rxjs/operators';
 
 @Component({
   selector: 'app-booking-form',
@@ -25,12 +25,18 @@ export class BookingFormComponent implements OnInit {
   preselectedHotelId: number | null = null;
   preselectedRoomId: number | null = null;
 
+  // Promo Code
+  promoCode = '';
+  appliedPromotion: Promotion | null = null;
+  selectedRoomPrice = 0;
+
   constructor(
     private fb: FormBuilder,
     private route: ActivatedRoute,
     private router: Router,
     private bookingService: BookingService,
     private hotelService: HotelService,
+    private promotionService: PromotionService,
     private snackBar: MatSnackBar,
     private dialog: MatDialog
   ) {
@@ -46,17 +52,25 @@ export class BookingFormComponent implements OnInit {
       guests: [1, [Validators.required, Validators.min(1)]]
     }, { validators: this.dateRangeValidator });
 
-    // React to hotel selection changes to filter rooms
     this.bookingForm.get('hotelId')?.valueChanges.subscribe(hotelId => {
        if (hotelId) {
          this.availableRooms$ = this.hotelService.getRoomsByHotelId(hotelId);
-         // Reset room if hotel changes
          if (this.bookingForm.get('roomId')?.value && this.preselectedHotelId !== hotelId) {
              this.bookingForm.patchValue({ roomId: '' });
          }
        } else {
          this.availableRooms$ = of([]);
        }
+    });
+
+    // Track room price
+    this.bookingForm.get('roomId')?.valueChanges.subscribe(roomId => {
+        if(roomId) {
+            this.hotelService.getAllRooms().subscribe(rooms => {
+                const room = rooms.find(r => r.id === roomId);
+                if(room) this.selectedRoomPrice = room.price;
+            });
+        }
     });
   }
 
@@ -67,14 +81,9 @@ export class BookingFormComponent implements OnInit {
 
       if (this.preselectedHotelId) {
         this.bookingForm.patchValue({ hotelId: this.preselectedHotelId });
-        // Disable hotel selection if pre-selected via URL? 
-        // Or just let them change it. Let's let them change it but set initial value.
       }
       
       if (this.preselectedRoomId) {
-         // We need to wait for rooms to load? No, the valueChanges subscription will handle fetching rooms.
-         // We just set the value, but we might need a small delay or ensure rooms are loaded.
-         // Actually, fetching rooms is async. 
          this.availableRooms$ = this.hotelService.getRoomsByHotelId(this.preselectedHotelId!);
          this.bookingForm.patchValue({ roomId: this.preselectedRoomId });
       }
@@ -87,13 +96,36 @@ export class BookingFormComponent implements OnInit {
     return start && end && start < end ? null : { dateRangeInvalid: true };
   }
 
+  applyPromo() {
+      if (!this.promoCode) return;
+      this.promotionService.validatePromoCode(this.promoCode).subscribe(promo => {
+          if (promo) {
+              this.appliedPromotion = promo;
+              this.snackBar.open(`Applied code ${promo.code}: ${promo.discountPercentage}% Off`, 'Close', { duration: 3000 });
+          } else {
+              this.snackBar.open('Invalid Promo Code', 'Close', { duration: 3000 });
+              this.appliedPromotion = null;
+          }
+      });
+  }
+
+  get totalPrice(): number {
+      if (!this.selectedRoomPrice) return 0;
+      // Simple logic: 1 night calculation for demo, typically date diff * price
+      const basePrice = this.selectedRoomPrice;
+      if (this.appliedPromotion) {
+          return basePrice - (basePrice * (this.appliedPromotion.discountPercentage / 100));
+      }
+      return basePrice;
+  }
+
   onSubmit() {
     if (this.bookingForm.valid) {
       const dialogRef = this.dialog.open(BookingConfirmDialogComponent, {
         width: '400px',
         data: {
           ...this.bookingForm.value,
-          price: 0 // In a real app, calculate based on room price * nights
+          price: this.totalPrice
         }
       });
 
@@ -109,7 +141,8 @@ export class BookingFormComponent implements OnInit {
     const bookingData = {
       ...this.bookingForm.value,
       userId: 1, // Mock user ID
-      status: 'confirmed'
+      status: 'confirmed',
+      totalPrice: this.totalPrice
     };
 
     this.bookingService.createBooking(bookingData).subscribe(() => {

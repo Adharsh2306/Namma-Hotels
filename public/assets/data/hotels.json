@@ -20,6 +20,20 @@
       "Check-out: 12:00 PM",
       "No pets allowed",
       "Valid ID required for all guests"
+    ],
+    "reviewsList": [
+      {
+        "userName": "Rahul Sharma",
+        "rating": 5,
+        "comment": "An absolute masterpiece of architecture and hospitality. The food was divine.",
+        "date": "2023-12-15"
+      },
+      {
+        "userName": "Anita Desai",
+        "rating": 4.8,
+        "comment": "Wonderful stay, though the spa was fully booked during my visit. Plan ahead!",
+        "date": "2023-11-20"
+      }
     ]
   },
   {
@@ -43,6 +57,20 @@
       "Check-out: 12:00 PM",
       "Green building policies apply",
       "Non-smoking rooms available"
+    ],
+    "reviewsList": [
+      {
+        "userName": "Siddharth Malhotra",
+        "rating": 5,
+        "comment": "Love the green initiative. The rooftop pool is one of the best in the city.",
+        "date": "2023-10-05"
+      },
+      {
+        "userName": "Priya V.",
+        "rating": 4.5,
+        "comment": "Top notch service. The Japanese restaurant is a must-try.",
+        "date": "2023-09-28"
+      }
     ]
   },
   {
@@ -66,6 +94,14 @@
       "Check-out: 12:00 PM",
       "Cancellation policy applies",
       "Valet parking available"
+    ],
+    "reviewsList": [
+      {
+        "userName": "Vikram Singh",
+        "rating": 4.7,
+        "comment": "Sophisticated atmosphere. The art collection throughout the hotel is impressive.",
+        "date": "2023-11-12"
+      }
     ]
   },
   {
@@ -89,6 +125,20 @@
       "Check-out: 11:00 AM",
       "Pets allowed on request",
       "Breakfast included"
+    ],
+    "reviewsList": [
+      {
+        "userName": "Deepak K.",
+        "rating": 4.0,
+        "comment": "Great for business trips. High-speed wifi and very clean rooms.",
+        "date": "2023-12-01"
+      },
+      {
+        "userName": "Sneha",
+        "rating": 4.5,
+        "comment": "Loved the bright yellow theme! Very energetic vibe.",
+        "date": "2023-12-10"
+      }
     ]
   },
   {
@@ -112,6 +162,14 @@
       "Check-out: 11:00 AM",
       "Airport shuttle available",
       "Smart casual dress code for dining"
+    ],
+    "reviewsList": [
+      {
+        "userName": "Arjun P.",
+        "rating": 4.5,
+        "comment": "Conveniently located. The buffet spread is quite extensive.",
+        "date": "2023-08-15"
+      }
     ]
   }
 ]

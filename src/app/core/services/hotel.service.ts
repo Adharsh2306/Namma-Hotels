@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, BehaviorSubject, of, tap, map } from 'rxjs';
-import { Hotel } from '../../models/hotel.model';
+import { Hotel, Review } from '../../models/hotel.model';
 import { Room } from '../../models/room.model';
 
 @Injectable({
@@ -98,5 +98,26 @@ export class HotelService {
     const newRooms = currentRooms.filter(r => r.id !== id);
     this.roomsSubject.next(newRooms);
     return of(true);
+  }
+
+  addReview(hotelId: number, review: Review): Observable<boolean> {
+    const currentHotels = this.hotelsSubject.value;
+    const index = currentHotels.findIndex(h => h.id === hotelId);
+    if (index !== -1) {
+      const hotel = { ...currentHotels[index] };
+      const reviews = hotel.reviewsList ? [...hotel.reviewsList, review] : [review];
+      
+      // Recalculate rating
+      const totalRating = reviews.reduce((acc, curr) => acc + curr.rating, 0);
+      hotel.rating = parseFloat((totalRating / reviews.length).toFixed(1));
+      hotel.reviews = reviews.length;
+      hotel.reviewsList = reviews;
+
+      const newHotels = [...currentHotels];
+      newHotels[index] = hotel;
+      this.hotelsSubject.next(newHotels);
+      return of(true);
+    }
+    return of(false);
   }
 }

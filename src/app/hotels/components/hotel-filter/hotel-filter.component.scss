@@ -1,0 +1,81 @@
+.filter-container {
+  padding: 16px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+
+  h3 {
+    margin-top: 0;
+    margin-bottom: 24px;
+    color: #333;
+  }
+}
+
+.filter-section {
+  margin-bottom: 24px;
+
+  h4 {
+    margin-bottom: 16px;
+    color: #666;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+}
+
+.price-slider {
+  padding: 0 8px;
+  
+  mat-slider {
+    width: 100%;
+  }
+
+  .price-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-top: -8px;
+    font-size: 0.85rem;
+    color: #3f51b5;
+    font-weight: 500;
+  }
+}
+
+.rating-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  button {
+    text-align: left;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    
+    mat-icon {
+      font-size: 18px;
+      width: 18px;
+      height: 18px;
+    }
+
+    &.active {
+      background-color: #3f51b5;
+      color: white;
+    }
+  }
+}
+
+.amenities-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.actions {
+  margin-top: 32px;
+  display: flex;
+  justify-content: center;
+}
+
+mat-divider {
+  margin: 24px 0;
+}

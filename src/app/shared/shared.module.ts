@@ -20,6 +20,9 @@ import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatNativeDateModule } from '@angular/material/core';
 import { MatTabsModule } from '@angular/material/tabs';
+import { MatSlideToggleModule } from '@angular/material/slide-toggle';
+import { MatTooltipModule } from '@angular/material/tooltip';
+import { MatSliderModule } from '@angular/material/slider';
 
 import { NavbarComponent } from './components/navbar/navbar.component';
 import { PriceFilterPipe } from './pipes/price-filter.pipe';
@@ -28,6 +31,7 @@ import { LocationFilterPipe } from './pipes/location-filter.pipe';
 import { FullyBookedDirective } from './directives/fully-booked.directive';
 import { DiscountedRoomDirective } from './directives/discounted-room.directive';
 import { BookingConfirmDialogComponent } from './components/booking-confirm-dialog/booking-confirm-dialog.component';
+import { HotelCardComponent } from './components/hotel-card/hotel-card.component';
 
 const MATERIAL_MODULES = [
   MatButtonModule,
@@ -47,6 +51,9 @@ const MATERIAL_MODULES = [
   MatDatepickerModule,
   MatNativeDateModule,
   MatTabsModule,
+  MatSlideToggleModule,
+  MatTooltipModule,
+  MatSliderModule
 ];
 
 @NgModule({
@@ -58,6 +65,7 @@ const MATERIAL_MODULES = [
     FullyBookedDirective,
     DiscountedRoomDirective,
     BookingConfirmDialogComponent,
+    HotelCardComponent
   ],
   imports: [CommonModule, RouterModule, FormsModule, ReactiveFormsModule, ...MATERIAL_MODULES],
   exports: [
@@ -71,6 +79,7 @@ const MATERIAL_MODULES = [
     LocationFilterPipe,
     FullyBookedDirective,
     DiscountedRoomDirective,
+    HotelCardComponent,
     ...MATERIAL_MODULES,
   ],
 })

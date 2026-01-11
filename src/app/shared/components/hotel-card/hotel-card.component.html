@@ -1,0 +1,30 @@
+<mat-card class="hotel-card">
+  <div class="image-container">
+    <img mat-card-image [src]="hotel.imageUrl" [alt]="hotel.name">
+    <button mat-icon-button class="favorite-btn" (click)="toggleFavorite($event)" [class.active]="isFavorite$ | async">
+      <mat-icon>{{ (isFavorite$ | async) ? 'favorite' : 'favorite_border' }}</mat-icon>
+    </button>
+  </div>
+  <mat-card-header>
+    <mat-card-title>{{ hotel.name }}</mat-card-title>
+    <mat-card-subtitle>{{ hotel.location }}</mat-card-subtitle>
+  </mat-card-header>
+  <mat-card-content>
+    <div class="info-row">
+      <span class="rating">
+        <mat-icon>star</mat-icon> {{ hotel.rating }}
+      </span>
+      <span class="reviews">({{ hotel.reviews }} reviews)</span>
+    </div>
+    <div class="amenities-preview">
+      <span *ngFor="let amenity of hotel.amenities | slice:0:3" class="amenity-chip">
+        {{ amenity.name }}
+      </span>
+      <span *ngIf="hotel.amenities.length > 3" class="amenity-chip">+{{ hotel.amenities.length - 3 }}</span>
+    </div>
+    <p class="price">{{ hotel.priceRange }}</p>
+  </mat-card-content>
+  <mat-card-actions>
+    <button mat-raised-button color="primary" [routerLink]="['/hotel', hotel.id]">VIEW DETAILS</button>
+  </mat-card-actions>
+</mat-card>

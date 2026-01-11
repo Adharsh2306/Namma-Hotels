@@ -1,113 +1,20 @@
-<div class="hotel-list-container">
-  <div class="hero-section">
-    <div class="hero-overlay"></div>
-    <div class="hero-content">
-      <h1>Find Your Next Adventure</h1>
-      <p>Discover top-rated hotels around the world.</p>
+<div class="hotel-list-page">
+  <div class="sidebar">
+    <app-hotel-filter (filterChange)="onFilterChange($event)"></app-hotel-filter>
+  </div>
+  
+  <div class="main-content">
+    <div class="header">
+      <h2>Explore Bangalore Stays</h2>
+      <p>Found {{ (hotels$ | async)?.length }} hotels matching your criteria</p>
+    </div>
+    
+    <div class="grid">
+      <app-hotel-card *ngFor="let hotel of hotels$ | async" [hotel]="hotel"></app-hotel-card>
       
-      <div class="search-box mat-elevation-z8">
-        <mat-form-field appearance="outline" class="search-input">
-          <mat-label>Where to?</mat-label>
-          <mat-icon matPrefix>search</mat-icon>
-          <input matInput [(ngModel)]="searchTerm" placeholder="City or Hotel Name">
-        </mat-form-field>
-
-        <mat-form-field appearance="outline" class="filter-select">
-          <mat-label>Price Range</mat-label>
-          <mat-select [(ngModel)]="selectedPrice">
-            <mat-option value="">Any</mat-option>
-            <mat-option value="Low">Budget ($)</mat-option>
-            <mat-option value="Medium">Comfort ($$)</mat-option>
-            <mat-option value="High">Luxury ($$$)</mat-option>
-          </mat-select>
-        </mat-form-field>
-
-        <mat-form-field appearance="outline" class="filter-select">
-          <mat-label>Rating</mat-label>
-          <mat-select [(ngModel)]="minRating">
-            <mat-option [value]="0">Any</mat-option>
-            <mat-option [value]="3">3+ Stars</mat-option>
-            <mat-option [value]="4">4+ Stars</mat-option>
-            <mat-option [value]="5">5 Stars</mat-option>
-          </mat-select>
-        </mat-form-field>
-
-        <button mat-raised-button color="primary" class="search-btn" (click)="scrollToHotels()">
-          Search
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <div class="content-wrapper" id="hotels-section">
-    <div class="section-header">
-      <h2>Featured Stays</h2>
-      <p>Handpicked for quality and comfort.</p>
-    </div>
-
-    <div class="grid" *ngIf="hotels$ | async as hotels; else loading">
-      <app-hotel-card
-        *ngFor="let hotel of hotels | locationFilter:searchTerm | priceFilter:selectedPrice | ratingFilter:minRating"
-        [hotel]="hotel"
-        class="hotel-item"
-      ></app-hotel-card>
-      
-      <div *ngIf="(hotels | locationFilter:searchTerm | priceFilter:selectedPrice | ratingFilter:minRating).length === 0" class="empty-state">
-        <mat-icon>sentiment_dissatisfied</mat-icon>
-        <h3>No hotels found matching your criteria.</h3>
-        <button mat-button color="primary" (click)="searchTerm = ''; selectedPrice = ''; minRating = 0">Clear Filters</button>
-      </div>
-    </div>
-
-    <ng-template #loading>
-      <div class="loading-container">
-        <mat-spinner diameter="40"></mat-spinner>
-        <p>Loading amazing places...</p>
-      </div>
-    </ng-template>
-  </div>
-
-  <div class="features-section">
-    <div class="content-wrapper">
-      <div class="section-header">
-        <h2>Why Choose Us</h2>
-        <p>We make your travel experience seamless and unforgettable.</p>
-      </div>
-      <div class="features-grid">
-        <div class="feature-card">
-          <div class="icon-circle">
-            <mat-icon>verified_user</mat-icon>
-          </div>
-          <h3>Best Price Guarantee</h3>
-          <p>We match any comparable price you find online.</p>
-        </div>
-        <div class="feature-card">
-          <div class="icon-circle">
-            <mat-icon>headset_mic</mat-icon>
-          </div>
-          <h3>24/7 Support</h3>
-          <p>Our team is here to help you, anytime, anywhere.</p>
-        </div>
-        <div class="feature-card">
-          <div class="icon-circle">
-            <mat-icon>star</mat-icon>
-          </div>
-          <h3>Handpicked Hotels</h3>
-          <p>Only the highest rated hotels make it to our list.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="newsletter-section">
-    <div class="content-wrapper">
-      <div class="newsletter-content">
-        <h2>Unlock Exclusive Deals</h2>
-        <p>Sign up for our newsletter and get 10% off your first booking.</p>
-        <div class="subscribe-form">
-          <input type="email" placeholder="Enter your email address">
-          <button mat-raised-button color="accent">Subscribe</button>
-        </div>
+      <div *ngIf="(hotels$ | async)?.length === 0" class="no-results">
+        <mat-icon>search_off</mat-icon>
+        <p>No hotels found matching these filters.</p>
       </div>
     </div>
   </div>

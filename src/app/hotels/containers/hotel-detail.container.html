@@ -39,6 +39,42 @@
           <router-outlet></router-outlet>
         </mat-tab-nav-panel>
       </div>
+
+      <!-- Reviews Section -->
+      <div class="reviews-section">
+        <div class="reviews-header">
+          <h3>Guest Reviews</h3>
+          <button mat-stroked-button color="primary" *ngIf="authService.isLoggedIn()" (click)="showReviewForm = !showReviewForm">
+            {{ showReviewForm ? 'Cancel' : 'Write a Review' }}
+          </button>
+        </div>
+
+        <div class="review-form" *ngIf="showReviewForm">
+          <h4>Post your review</h4>
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Rating</mat-label>
+            <input matInput type="number" [(ngModel)]="newReviewRating" min="1" max="5">
+          </mat-form-field>
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Comment</mat-label>
+            <textarea matInput [(ngModel)]="newReviewComment" rows="3"></textarea>
+          </mat-form-field>
+          <button mat-raised-button color="primary" (click)="submitReview(hotel.id)">Submit</button>
+        </div>
+
+        <div class="reviews-list">
+          <div *ngFor="let review of hotel.reviewsList" class="review-item">
+            <div class="review-meta">
+              <span class="username">{{ review.userName }}</span>
+              <span class="rating"><mat-icon>star</mat-icon> {{ review.rating }}</span>
+              <span class="date">{{ review.date }}</span>
+            </div>
+            <p class="comment">{{ review.comment }}</p>
+          </div>
+          <p *ngIf="!hotel.reviewsList?.length">No reviews yet. Be the first!</p>
+        </div>
+      </div>
+
     </div>
 
     <div class="sidebar">
@@ -54,18 +90,6 @@
             </mat-list-item>
           </mat-list>
         </mat-card-content>
-      </mat-card>
-      
-      <mat-card class="price-card">
-         <mat-card-header>
-           <mat-card-title>Price Range</mat-card-title>
-         </mat-card-header>
-         <mat-card-content>
-           <div class="price-display">
-             <span class="amount">{{ priceRange$ | async }}</span>
-           </div>
-           <p class="price-label">Per Night</p>
-         </mat-card-content>
       </mat-card>
     </div>
   </div>

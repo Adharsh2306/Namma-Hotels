@@ -1,86 +1,92 @@
 .hotel-detail-container {
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
+  max-width: 1200px;
+  margin: 0 auto;
 }
 
 .hero-header {
-  height: 400px;
+  height: 300px;
   background-size: cover;
   background-position: center;
+  color: white;
   display: flex;
   align-items: flex-end;
   padding: 40px;
-  color: white;
+  border-radius: 0 0 16px 16px;
+  margin-bottom: 30px;
 }
 
-.hero-content h1 {
-  font-size: var(--type-display-medium);
-  line-height: var(--line-height-tight);
-  margin-bottom: 16px;
-  text-shadow: 0 2px 4px rgba(0,0,0,0.7);
-  font-weight: var(--weight-bold);
-}
-
-.badges {
-  display: flex;
-  gap: 15px;
-}
-
-.location-badge,
-.rating-badge {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  background: rgba(0, 0, 0, 0.6);
-  padding: 5px 12px;
-  border-radius: 20px;
-  backdrop-filter: blur(5px);
-  font-size: var(--type-body-medium);
-  font-weight: var(--weight-medium);
-  letter-spacing: 0.01em;
+.hero-content {
+  h1 { font-size: 2.5rem; margin-bottom: 10px; }
+  .badges {
+    display: flex;
+    gap: 15px;
+    span { display: flex; align-items: center; gap: 5px; }
+  }
 }
 
 .content-body {
-  max-width: var(--max-width);
-  margin: 0 auto;
-  padding: 40px 20px;
   display: grid;
   grid-template-columns: 2fr 1fr;
   gap: 30px;
-  width: 100%;
-  box-sizing: border-box;
+  padding: 0 20px;
 }
 
 .description-card {
   margin-bottom: 30px;
+  
+  .amenities-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 15px;
+    margin-top: 15px;
+    
+    .amenity-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #555;
+    }
+  }
 }
 
-.amenities-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-  gap: 15px;
-  margin-top: 20px;
-}
-
-.amenity-item {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: var(--type-body-medium);
-  color: var(--text-primary);
-}
-
-.rooms-section h3 {
-  font-size: var(--type-headline-small);
+.room-tabs {
   margin-bottom: 20px;
-  color: var(--text-primary);
 }
 
-.sidebar {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
+.reviews-section {
+  margin-top: 40px;
+  
+  .reviews-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+  
+  .review-form {
+    background: #f9f9f9;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    
+    .full-width { width: 100%; margin-bottom: 10px; }
+  }
+  
+  .review-item {
+    border-bottom: 1px solid #eee;
+    padding: 15px 0;
+    
+    .review-meta {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 5px;
+      font-size: 0.9rem;
+      
+      .username { font-weight: bold; }
+      .rating { color: #fbc02d; display: flex; align-items: center; mat-icon { font-size: 16px; width: 16px; height: 16px; margin-right: 2px;} }
+      .date { color: #999; margin-left: auto; }
+    }
+  }
 }
 
 .loading-container {
@@ -89,32 +95,11 @@
   align-items: center;
   justify-content: center;
   height: 400px;
+  color: #666;
 }
 
-.room-panel {
-  margin-top: 20px;
-}
-
-.price-display {
-  display: flex;
-  align-items: baseline;
-  color: var(--primary-color);
-  
-  .currency {
-    font-size: var(--type-headline-small);
-    font-weight: var(--weight-medium);
-    margin-right: 4px;
-  }
-
-  .amount {
-    font-size: var(--type-headline-large);
-    font-weight: var(--weight-bold);
-    line-height: 1;
-  }
-}
-
-.price-label {
-  font-size: var(--type-body-medium);
-  color: var(--text-secondary);
-  margin-top: 8px;
+@media (max-width: 768px) {
+  .content-body { grid-template-columns: 1fr; }
+  .hero-header { padding: 20px; height: 200px; }
+  .hero-content h1 { font-size: 1.8rem; }
 }

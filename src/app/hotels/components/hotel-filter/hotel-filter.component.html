@@ -1,0 +1,47 @@
+<div class="filter-container">
+  <h3>Filters</h3>
+  
+  <div class="filter-section">
+    <h4>Price Range (₹)</h4>
+    <div class="price-slider">
+      <mat-slider min="0" max="50000" step="500">
+        <input matSliderStartThumb [(ngModel)]="minPrice" (change)="onPriceChange()">
+        <input matSliderEndThumb [(ngModel)]="maxPrice" (change)="onPriceChange()">
+      </mat-slider>
+      <div class="price-labels">
+        <span>₹{{ minPrice }}</span>
+        <span>₹{{ maxPrice }}</span>
+      </div>
+    </div>
+  </div>
+
+  <mat-divider></mat-divider>
+
+  <div class="filter-section">
+    <h4>Rating</h4>
+    <div class="rating-options">
+      <button mat-stroked-button *ngFor="let r of [4.5, 4, 3]" 
+              [class.active]="minRating === r"
+              (click)="onRatingChange(r)">
+        {{ r }}+ <mat-icon>star</mat-icon>
+      </button>
+    </div>
+  </div>
+
+  <mat-divider></mat-divider>
+
+  <div class="filter-section">
+    <h4>Amenities</h4>
+    <div class="amenities-list">
+      <mat-checkbox *ngFor="let amenity of availableAmenities"
+                    (change)="onAmenityChange(amenity, $event.checked)"
+                    [checked]="selectedAmenities.includes(amenity)">
+        {{ amenity }}
+      </mat-checkbox>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button mat-button color="warn" (click)="reset()">Reset All</button>
+  </div>
+</div>
