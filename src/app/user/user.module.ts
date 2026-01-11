@@ -16,7 +16,8 @@ import { LoginComponent } from './components/login/login.component';
     SharedModule
   ],
   exports: [
-    UserDashboardContainerComponent
+    UserDashboardContainerComponent,
+    LoginComponent
   ]
 })
 export class UserModule { }

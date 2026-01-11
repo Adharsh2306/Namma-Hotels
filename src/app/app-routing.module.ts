@@ -5,6 +5,7 @@ import { HotelListContainerComponent } from "./hotels/containers/hotel-list.cont
 import { HotelDetailContainerComponent } from "./hotels/containers/hotel-detail.container";
 import { BookingFormComponent } from "./booking/components/booking-form/booking-form.component";
 import { UserDashboardContainerComponent } from "./user/containers/user-dashboard.container";
+import { LoginComponent } from "./user/components/login/login.component";
 import { AdminPanelContainerComponent } from "./admin/containers/admin-panel.container";
 import { RoomListComponent } from "./hotels/components/room-list/room-list.component";
 
@@ -41,7 +42,7 @@ const routes: Routes = [
   },
   {
     path: "login",
-    redirectTo: "dashboard/login"
+    component: LoginComponent
   },
   {
     path: "dashboard",
