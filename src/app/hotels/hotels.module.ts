@@ -2,7 +2,7 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HotelsRoutingModule } from './hotels-routing.module';
 import { SharedModule } from '../shared/shared.module';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 
 import { HotelListContainerComponent } from './containers/hotel-list.container';
 import { HotelDetailContainerComponent } from './containers/hotel-detail.container';
@@ -20,7 +20,8 @@ import { HotelFilterComponent } from './components/hotel-filter/hotel-filter.com
     CommonModule,
     HotelsRoutingModule,
     SharedModule,
-    FormsModule
+    FormsModule,
+    ReactiveFormsModule
   ],
   exports: [
     HotelListContainerComponent,

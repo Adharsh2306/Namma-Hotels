@@ -37,8 +37,6 @@ export class HotelListContainerComponent implements OnInit {
             hotel.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
             hotel.location.toLowerCase().includes(searchTerm.toLowerCase());
           
-          const matchesPrice = hotel.reviewsList?.[0]?.rating >= 0; // Just placeholder for real price logic if priceRange was numeric
-          // For now, filtering based on current filterState which is updated via onFilterChange
           const matchesFilter = this.applyFilters(hotel);
 
           return matchesSearch && matchesFilter;

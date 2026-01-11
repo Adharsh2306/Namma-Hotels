@@ -42,24 +42,30 @@ export class BookingFormComponent implements OnInit {
     this.hotels$ = this.hotelService.getHotels();
     
     this.bookingForm = this.fb.group({
-      hotelId: ['', Validators.required],
-      roomId: ['', Validators.required],
-      name: ['', Validators.required],
-      email: ['', [Validators.required, Validators.email]],
-      checkIn: ['', Validators.required],
-      checkOut: ['', Validators.required],
-      guests: [1, [Validators.required, Validators.min(1)]]
-    }, { validators: this.dateRangeValidator });
+      selection: this.fb.group({
+        hotelId: ['', Validators.required],
+        roomId: ['', Validators.required],
+      }),
+      stay: this.fb.group({
+        checkIn: ['', Validators.required],
+        checkOut: ['', Validators.required],
+        guests: [1, [Validators.required, Validators.min(1)]]
+      }, { validators: this.dateRangeValidator }),
+      guest: this.fb.group({
+        name: ['', Validators.required],
+        email: ['', [Validators.required, Validators.email]],
+      })
+    });
 
     // Room update logic
-    this.bookingForm.get('hotelId')?.valueChanges.subscribe(hotelId => {
+    this.bookingForm.get('selection.hotelId')?.valueChanges.subscribe(hotelId => {
        if (hotelId) {
          this.availableRooms$ = this.hotelService.getRoomsByHotelId(hotelId);
-         this.bookingForm.patchValue({ roomId: '' });
+         this.bookingForm.get('selection')?.patchValue({ roomId: '' });
        }
     });
 
-    this.bookingForm.get('roomId')?.valueChanges.subscribe(roomId => {
+    this.bookingForm.get('selection.roomId')?.valueChanges.subscribe(roomId => {
         if(roomId) {
             this.hotelService.getAllRooms().subscribe(rooms => {
                 const room = rooms.find(r => r.id === roomId);
@@ -73,8 +79,8 @@ export class BookingFormComponent implements OnInit {
 
     // Date update logic
     combineLatest([
-      this.bookingForm.get('checkIn')!.valueChanges,
-      this.bookingForm.get('checkOut')!.valueChanges
+      this.bookingForm.get('stay.checkIn')!.valueChanges,
+      this.bookingForm.get('stay.checkOut')!.valueChanges
     ]).subscribe(([start, end]) => {
       if (start && end) {
         const diff = new Date(end).getTime() - new Date(start).getTime();
@@ -87,11 +93,11 @@ export class BookingFormComponent implements OnInit {
   ngOnInit() {
     this.route.queryParams.subscribe(params => {
       if (params['hotelId']) {
-        this.bookingForm.patchValue({ hotelId: Number(params['hotelId']) });
+        this.bookingForm.get('selection')?.patchValue({ hotelId: Number(params['hotelId']) });
       }
       if (params['roomId']) {
          setTimeout(() => {
-           this.bookingForm.patchValue({ roomId: Number(params['roomId']) });
+           this.bookingForm.get('selection')?.patchValue({ roomId: Number(params['roomId']) });
          }, 500);
       }
     });
@@ -129,25 +135,31 @@ export class BookingFormComponent implements OnInit {
 
   onSubmit() {
     if (this.bookingForm.valid) {
+      const formValue = {
+        ...this.bookingForm.value.selection,
+        ...this.bookingForm.value.stay,
+        ...this.bookingForm.value.guest
+      };
+
       const dialogRef = this.dialog.open(BookingConfirmDialogComponent, {
         width: '400px',
         data: {
-          ...this.bookingForm.value,
+          ...formValue,
           price: this.totalPrice
         }
       });
 
       dialogRef.afterClosed().subscribe(result => {
         if (result) {
-          this.processBooking();
+          this.processBooking(formValue);
         }
       });
     }
   }
 
-  processBooking() {
+  processBooking(formValue: any) {
     const bookingData = {
-      ...this.bookingForm.value,
+      ...formValue,
       userId: 1, 
       status: 'confirmed',
       totalPrice: this.totalPrice

@@ -23,6 +23,7 @@ import { MatTabsModule } from '@angular/material/tabs';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatSliderModule } from '@angular/material/slider';
+import { MatStepperModule } from '@angular/material/stepper';
 
 import { NavbarComponent } from './components/navbar/navbar.component';
 import { PriceFilterPipe } from './pipes/price-filter.pipe';
@@ -54,7 +55,8 @@ const MATERIAL_MODULES = [
   MatTabsModule,
   MatSlideToggleModule,
   MatTooltipModule,
-  MatSliderModule
+  MatSliderModule,
+  MatStepperModule
 ];
 
 @NgModule({

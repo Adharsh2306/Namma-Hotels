@@ -9,9 +9,9 @@
       <mat-card-content>
         <mat-stepper #stepper linear>
           <!-- Step 1: Selection -->
-          <mat-step [stepControl]="bookingForm" label="Hotel & Room">
+          <mat-step [stepControl]="bookingForm.get('selection')!" label="Hotel & Room">
             <form [formGroup]="bookingForm">
-              <div class="form-section">
+              <div formGroupName="selection" class="form-section">
                 <div class="form-row">
                   <mat-form-field appearance="outline" class="full-width">
                     <mat-label>Select Hotel</mat-label>
@@ -33,16 +33,16 @@
                   </mat-form-field>
                 </div>
                 <div class="stepper-actions">
-                  <button mat-raised-button color="primary" matStepperNext [disabled]="!bookingForm.get('hotelId')?.valid || !bookingForm.get('roomId')?.valid">Next</button>
+                  <button mat-raised-button color="primary" matStepperNext [disabled]="bookingForm.get('selection')?.invalid">Next</button>
                 </div>
               </div>
             </form>
           </mat-step>
 
           <!-- Step 2: Stay Details -->
-          <mat-step [stepControl]="bookingForm" label="Stay Details">
+          <mat-step [stepControl]="bookingForm.get('stay')!" label="Stay Details">
             <form [formGroup]="bookingForm">
-              <div class="form-section">
+              <div formGroupName="stay" class="form-section">
                 <div class="dates-row">
                   <mat-form-field appearance="outline">
                     <mat-label>Check-in</mat-label>
@@ -65,16 +65,16 @@
                 </div>
                 <div class="stepper-actions">
                   <button mat-button matStepperPrevious>Back</button>
-                  <button mat-raised-button color="primary" matStepperNext [disabled]="!bookingForm.get('checkIn')?.valid || !bookingForm.get('checkOut')?.valid">Next</button>
+                  <button mat-raised-button color="primary" matStepperNext [disabled]="bookingForm.get('stay')?.invalid">Next</button>
                 </div>
               </div>
             </form>
           </mat-step>
 
           <!-- Step 3: Guest Info -->
-          <mat-step [stepControl]="bookingForm" label="Guest Info">
+          <mat-step [stepControl]="bookingForm.get('guest')!" label="Guest Info">
             <form [formGroup]="bookingForm">
-              <div class="form-section">
+              <div formGroupName="guest" class="form-section">
                 <div class="form-row">
                   <mat-form-field appearance="outline" class="full-width">
                     <mat-label>Full Name</mat-label>

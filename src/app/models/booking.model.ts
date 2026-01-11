@@ -7,4 +7,5 @@ export interface Booking {
   checkOut: string;
   guests: number;
   status: 'confirmed' | 'cancelled';
+  totalPrice: number;
 }

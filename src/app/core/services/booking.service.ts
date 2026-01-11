@@ -31,4 +31,9 @@ export class BookingService {
     console.log('Mock delete booking:', id);
     return of(true);
   }
+
+  updateBookingStatus(id: number, status: string): Observable<boolean> {
+    console.log('Mock update booking status:', id, status);
+    return of(true);
+  }
 }
